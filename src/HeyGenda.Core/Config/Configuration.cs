@@ -73,7 +73,7 @@ public sealed class NotesSettings
     public int MaxPictureMB { get; set; } = 20;
 }
 
-/// <summary>Optional Hey Genda cloud (account, Cloud Sync, Mail Archive). Never contains tokens; those are kept with DPAPI.</summary>
+/// <summary>Optional Todelora cloud (account, Cloud Sync, Mail Archive). Never contains tokens; those are kept with DPAPI.</summary>
 public sealed class CloudSettings
 {
     /// <summary>The API origin of this build's environment (BuildEnvironment); never a host of the other environment.</summary>
@@ -228,7 +228,7 @@ public static class BackgroundCatalog
     /// <summary>The first default picture; untouched settings that still name it move to <see cref="Default"/>.</summary>
     public const string PreviousDefault = "soft-blue";
 
-    /// <summary>Built-in backgrounds: original artwork bundled with Hey Genda (design/backgrounds).</summary>
+    /// <summary>Built-in backgrounds: original artwork bundled with Todelora (design/backgrounds).</summary>
     public static readonly IReadOnlyList<(string Id, string Name)> BuiltIn =
     [
         ("soft-blue", "Soft blue"),
@@ -457,7 +457,7 @@ public static class ConfigWorkflow
         if (config.SchemaVersion > ConfigSchema.Current)
         {
             throw new ConfigFormatException(
-                $"This file uses configuration version {config.SchemaVersion}. Hey Genda supports version {ConfigSchema.Current}. The current setup was not changed.");
+                $"This file uses configuration version {config.SchemaVersion}. Todelora supports version {ConfigSchema.Current}. The current setup was not changed.");
         }
 
         if (config.SchemaVersion < ConfigSchema.Minimum)

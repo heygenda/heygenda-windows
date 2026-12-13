@@ -11,7 +11,7 @@ namespace HeyGenda.App.Tasks;
 
 /// <summary>
 /// Plan for me on Windows (FEATURES_EXTENSION Part A §3–§4 and C.3): the dialog from the To-do sidebar, below New list,
-/// and Settings → Usage &amp; limits. Nothing is saved until the user saves; generation needs an Hey Genda account.
+/// and Settings → Usage &amp; limits. Nothing is saved until the user saves; generation needs a Todelora account.
 /// </summary>
 public static class PlanUi
 {
@@ -182,7 +182,7 @@ public static class PlanUi
             FillChips();
             panel.Children.Add(chips);
             panel.Children.Add(options);
-            panel.Children.Add(Text("AI-assisted suggestions. You're always in control. What you type here is sent to the Hey Genda planning service and its AI provider (Azure OpenAI) to make the plan; nothing else from your account is sent. Don't enter confidential information.", 12, muted: true));
+            panel.Children.Add(Text("AI-assisted suggestions. You're always in control. What you type here is sent to the Todelora planning service and its AI provider (Azure OpenAI) to make the plan; nothing else from your account is sent. Don't enter confidential information.", 12, muted: true));
             if (!signedIn)
             {
                 GateShown("account");

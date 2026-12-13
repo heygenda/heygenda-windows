@@ -43,7 +43,7 @@ internal static class SharedListsUi
         if (cloud.Account is not { } account || !await account.IsSignedInAsync(CancellationToken.None))
         {
             Dialogs.Alert(owner, inviteToken is null
-                ? "Shared lists need an Hey Genda account. Sign in or create one in Settings → Cloud. Joining and sharing are free."
+                ? "Shared lists need a Todelora account. Sign in or create one in Settings → Cloud. Joining and sharing are free."
                 : "To join this shared list, sign in with the email address the invitation was sent to (Settings → Cloud), then open the link again. Joining is free.",
                 "Shared lists");
             return;

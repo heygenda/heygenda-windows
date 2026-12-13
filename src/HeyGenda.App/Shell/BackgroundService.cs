@@ -79,7 +79,7 @@ public static class BackgroundService
             : id == BackgroundCatalog.None ? null : Decode(id, isFile: false, width);
 
     /// <summary>
-    /// Validates a picture and stores a re-encoded copy in Hey Genda's data folder, so the background survives the
+    /// Validates a picture and stores a re-encoded copy in Todelora's data folder, so the background survives the
     /// original being moved or deleted. Returns the stored path. Throws <see cref="InvalidDataException"/> with a message for the user.
     /// </summary>
     public static string ImportCustom(string sourcePath, string? previous)

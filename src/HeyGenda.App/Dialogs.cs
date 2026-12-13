@@ -13,7 +13,7 @@ using Microsoft.Win32;
 namespace HeyGenda.App;
 
 /// <summary>
-/// Hey Genda's secondary windows. They share one frame (<see cref="Create"/>): a native title bar that follows the theme,
+/// Todelora's secondary windows. They share one frame (<see cref="Create"/>): a native title bar that follows the theme,
 /// a scrolling body with standard padding, and a fixed footer for actions. Controls come from the shared styles in
 /// Themes/Controls.xaml, so a control created here looks like the same control in the main window.
 /// </summary>
@@ -34,10 +34,10 @@ public static class Dialogs
 
     public static void ShowWelcome(Window owner, MainViewModel model)
     {
-        var window = Create("Hey Genda", owner, 440, sizeToContent: true);
+        var window = Create("Todelora", owner, 440, sizeToContent: true);
         var panel = Panel(window);
         panel.Children.Add(BrandMark());
-        panel.Children.Add(Title("Set up Hey Genda"));
+        panel.Children.Add(Title("Set up Todelora"));
         panel.Children.Add(Note("Add a mailbox or import your configuration to get started."));
         var actions = Footer(window);
         actions.Children.Add(Button("Import configuration", () =>
@@ -70,7 +70,7 @@ public static class Dialogs
         var theme = new ComboBox { ItemsSource = Enum.GetNames<ThemePreference>(), SelectedItem = model.Config.Appearance.Theme.ToString(), Width = 240, HorizontalAlignment = HorizontalAlignment.Left };
         appearance.Children.Add(Labeled("Theme", theme));
         appearance.Children.Add(Subtitle("Colors"));
-        appearance.Children.Add(Note("Adjust the palette of either theme. Hey Genda checks that each value is a color; check that text stays readable."));
+        appearance.Children.Add(Note("Adjust the palette of either theme. Todelora checks that each value is a color; check that text stays readable."));
         appearance.Children.Add(ButtonRow(
             Button("Edit light colors", () => EditPalette(window, model, true)),
             Button("Edit dark colors", () => EditPalette(window, model, false))));
@@ -105,7 +105,7 @@ public static class Dialogs
         System.Windows.Automation.AutomationProperties.SetName(images, "Remote images");
         mail.Children.Add(Labeled("Remote images", images));
         mail.Children.Add(Note("Pictures inside a message always show, also offline. Remote images are downloaded from the sender's servers: "
-            + "loading them tells those servers that the message was opened and reveals this PC's internet address. Hey Genda has no image proxy, "
+            + "loading them tells those servers that the message was opened and reveals this PC's internet address. Todelora has no image proxy, "
             + "so this is never anonymous. Obvious tracking pixels stay blocked either way."));
         mail.Children.Add(Subtitle("Trusted senders"));
         var senders = new System.Collections.ObjectModel.ObservableCollection<string>(reading.TrustedSenders);
@@ -158,7 +158,7 @@ public static class Dialogs
                     var discard = false;
                     if (target == AccountMode.Online)
                     {
-                        var answer = Alert(window, "Personal mode keeps a local copy and an outbox. Switch to Online only after you export anything you want to keep. Discard pending sends and remove the local copy?", "Hey Genda", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                        var answer = Alert(window, "Personal mode keeps a local copy and an outbox. Switch to Online only after you export anything you want to keep. Discard pending sends and remove the local copy?", "Todelora", MessageBoxButton.YesNo, MessageBoxImage.Warning);
                         if (answer != MessageBoxResult.Yes)
                             return;
                         discard = true;
@@ -169,7 +169,7 @@ public static class Dialogs
                 }
                 catch (Exception ex)
                 {
-                    Alert(window, ex.Message, "Hey Genda");
+                    Alert(window, ex.Message, "Todelora");
                 }
             }));
             buttons.Children.Add(Button("Delete", async () =>
@@ -177,8 +177,8 @@ public static class Dialogs
                 try
                 {
                     var pending = await model.PendingSendCountAsync(account);
-                    var message = $"Delete {account.DisplayName} ({account.Address}) from Hey Genda?\n\n"
-                        + "This removes the account's settings, saved password and sign-in, and everything Hey Genda keeps for it on this PC: the local mail copy, attachment files, and outbox."
+                    var message = $"Delete {account.DisplayName} ({account.Address}) from Todelora?\n\n"
+                        + "This removes the account's settings, saved password and sign-in, and everything Todelora keeps for it on this PC: the local mail copy, attachment files, and outbox."
                         + (pending > 0 ? $"\n\n{pending} unsent message{(pending == 1 ? "" : "s")} in the outbox will be discarded." : "")
                         + "\n\nMail on the server is not changed.";
                     if (Alert(window, message, "Delete account", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
@@ -188,7 +188,7 @@ public static class Dialogs
                 }
                 catch (Exception ex)
                 {
-                    Alert(window, ex.Message, "Hey Genda");
+                    Alert(window, ex.Message, "Todelora");
                 }
             }));
             line.Children.Add(buttons);
@@ -205,7 +205,7 @@ public static class Dialogs
         // Connections (OAuth)
         var connections = Page();
         connections.Children.Add(Title("Connections"));
-        connections.Children.Add(Note("Enter public client ids only. Hey Genda never stores a client secret."));
+        connections.Children.Add(Note("Enter public client ids only. Todelora never stores a client secret."));
         var microsoft = Field(model.Config.OAuth.MicrosoftClientId);
         var tenant = Field(model.Config.OAuth.MicrosoftTenant);
         var google = Field(model.Config.OAuth.GoogleClientId);
@@ -236,7 +236,7 @@ public static class Dialogs
                 {
                     var json = model.ExportTo(dialog.FileName);
                     var secrets = ConfigWorkflow.FindSecretMaterial(json);
-                    Alert(window, secrets.Count == 0 ? "Exported settings. No secrets were included." : "Export contained unexpected secret fields.", "Hey Genda");
+                    Alert(window, secrets.Count == 0 ? "Exported settings. No secrets were included." : "Export contained unexpected secret fields.", "Todelora");
                 }
             })));
         data.Children.Add(Subtitle("Storage"));
@@ -247,7 +247,7 @@ public static class Dialogs
             data.Children.Add(ButtonRow(Button("Remove unpinned attachment files", async () =>
             {
                 await model.CleanupAttachmentsAsync(first.Id);
-                Alert(window, "Unpinned attachment files were removed.", "Hey Genda");
+                Alert(window, "Unpinned attachment files were removed.", "Todelora");
             })));
         }
 
@@ -373,7 +373,7 @@ public static class Dialogs
             var validation = ConfigWorkflow.Validate(model.Config);
             if (!validation.Ok)
             {
-                Alert(window, string.Join("\n", validation.Errors), "Hey Genda");
+                Alert(window, string.Join("\n", validation.Errors), "Todelora");
                 return;
             }
 
@@ -408,7 +408,7 @@ public static class Dialogs
     {
         var page = new StackPanel { Margin = new Thickness(24, 20, 24, 24), MaxWidth = 640, HorizontalAlignment = HorizontalAlignment.Left };
         page.Children.Add(Title("Features"));
-        page.Children.Add(Subtitle("Your Hey Genda experience", first: true));
+        page.Children.Add(Subtitle("Your Todelora experience", first: true));
         page.Children.Add(Note("Choose which tools are available on this computer. Your choice stays on this computer and is not synced."));
         if (model.Features.Recovered)
             page.Children.Add(Note("Your earlier choice could not be read, so only To-do is on. Nothing was deleted: turn on the tools you use."));
@@ -425,10 +425,10 @@ public static class Dialogs
         System.Windows.Automation.AutomationProperties.SetName(todo, "To-do, always on");
         page.Children.Add(todo);
 
-        page.Children.Add(Switch(HeyGenda.Core.Features.OptionalModule.Mail, "Mail", "Manage your email from Hey Genda, with the calendar and contacts of your mail accounts.",
+        page.Children.Add(Switch(HeyGenda.Core.Features.OptionalModule.Mail, "Mail", "Manage your email from Todelora, with the calendar and contacts of your mail accounts.",
             "Your accounts, messages and passwords stay on this computer while Mail is off. To remove them, turn Mail on and remove the accounts in Accounts."));
         page.Children.Add(Switch(HeyGenda.Core.Features.OptionalModule.Notes, "Notes", "Create and organize standalone notes.",
-            "Your notes stay on this computer and in your Hey Genda account while Notes is off. Task notes and checklists are part of To-do and are not affected."));
+            "Your notes stay on this computer and in your Todelora account while Notes is off. Task notes and checklists are part of To-do and are not affected."));
         return page;
 
         UIElement Switch(HeyGenda.Core.Features.OptionalModule module, string name, string description, string whenOff)
@@ -486,7 +486,7 @@ public static class Dialogs
                         if (result == HeyGenda.Core.Features.ModuleSwitchResult.ChoiceNotSaved)
                         {
                             check.IsChecked = !on;
-                            Alert(window, $"Your choice could not be saved, so {name} was not changed. Try again.", "Hey Genda");
+                            Alert(window, $"Your choice could not be saved, so {name} was not changed. Try again.", "Todelora");
                             return;
                         }
 
@@ -527,14 +527,14 @@ public static class Dialogs
         }
         catch (ConfigFormatException ex)
         {
-            Alert(owner, ex.Message + "\nThe current setup was not changed.", "Hey Genda");
+            Alert(owner, ex.Message + "\nThe current setup was not changed.", "Todelora");
             return;
         }
 
         var plan = ConfigWorkflow.Preview(model.Config, incoming);
         if (!plan.Ok || plan.Merged is null || plan.Replaced is null)
         {
-            Alert(owner, string.Join("\n", plan.Errors) + "\nThe current setup was not changed.", "Hey Genda");
+            Alert(owner, string.Join("\n", plan.Errors) + "\nThe current setup was not changed.", "Todelora");
             return;
         }
 
@@ -546,7 +546,7 @@ public static class Dialogs
         actions.Children.Add(Cancel(window));
         actions.Children.Add(Button("Replace after review", () =>
         {
-            if (Alert(window, "Replace the account list with this file? Existing account modes stay as they are, and saved mail is not deleted.", "Hey Genda", MessageBoxButton.OKCancel) == MessageBoxResult.OK)
+            if (Alert(window, "Replace the account list with this file? Existing account modes stay as they are, and saved mail is not deleted.", "Todelora", MessageBoxButton.OKCancel) == MessageBoxResult.OK)
             {
                 model.ApplyImport(plan.Replaced, replace: true);
                 ThemeService.Apply(model.Config.Appearance);
@@ -699,7 +699,7 @@ public static class Dialogs
         {
             if (!TryCopy(account, out var error))
             {
-                Alert(window, error, "Hey Genda");
+                Alert(window, error, "Todelora");
                 return;
             }
 
@@ -707,20 +707,20 @@ public static class Dialogs
                 return;
             account.PlaintextConfirmed = !ConfigWorkflow.UsesPlaintext(account) || plaintext.IsChecked == true;
             var result = await model.TestAccountAsync(account, password.Password);
-            Alert(window, result, "Hey Genda");
+            Alert(window, result, "Todelora");
         }));
         actions.Children.Add(Cancel(window));
         actions.Children.Add(Primary("Save account", () =>
         {
             if (!TryCopy(account, out var error))
             {
-                Alert(window, error, "Hey Genda");
+                Alert(window, error, "Todelora");
                 return;
             }
 
             if (ConfigWorkflow.UsesPlaintext(account) && plaintext.IsChecked != true)
             {
-                Alert(window, ConnectionPolicy.PlaintextWarning, "Hey Genda");
+                Alert(window, ConnectionPolicy.PlaintextWarning, "Todelora");
                 return;
             }
 
@@ -728,7 +728,7 @@ public static class Dialogs
             var validation = ConfigWorkflow.Validate(new AppConfig { Accounts = [account], OAuth = model.Config.OAuth });
             if (!validation.Ok)
             {
-                Alert(window, string.Join("\n", validation.Errors), "Hey Genda");
+                Alert(window, string.Join("\n", validation.Errors), "Todelora");
                 return;
             }
 
@@ -925,7 +925,7 @@ public static class Dialogs
         {
             if (model.IsDemo)
             {
-                Alert(window, "Sample data is not saved.", "Hey Genda");
+                Alert(window, "Sample data is not saved.", "Todelora");
                 return;
             }
 
@@ -940,7 +940,7 @@ public static class Dialogs
         {
             if (model.IsDemo)
             {
-                Alert(window, "Demo mode does not send mail.", "Hey Genda");
+                Alert(window, "Demo mode does not send mail.", "Todelora");
                 return;
             }
 
@@ -954,11 +954,11 @@ public static class Dialogs
             var result = await model.Send(selected, mail);
             if (result.Acceptance == SmtpAcceptance.Failed && result.Error is { } refused && refused.StartsWith("Not sent", StringComparison.Ordinal))
             {
-                Alert(window, refused, "Hey Genda");
+                Alert(window, refused, "Todelora");
                 return;
             }
 
-            Alert(window, result.Acceptance + (result.Error is null ? "" : "\n" + result.Error), "Hey Genda");
+            Alert(window, result.Acceptance + (result.Error is null ? "" : "\n" + result.Error), "Todelora");
             window.Close();
         }));
         UpdateActions();
@@ -992,7 +992,7 @@ public static class Dialogs
             return true;
         if (confirmed)
             return true;
-        return Alert(owner, ConnectionPolicy.PlaintextWarning, "Hey Genda", MessageBoxButton.OKCancel, MessageBoxImage.Warning) == MessageBoxResult.OK;
+        return Alert(owner, ConnectionPolicy.PlaintextWarning, "Todelora", MessageBoxButton.OKCancel, MessageBoxImage.Warning) == MessageBoxResult.OK;
     }
 
     // ---------- Palette ----------
@@ -1038,7 +1038,7 @@ public static class Dialogs
             if (updated.Values.All(ThemeService.IsHexColor))
                 Apply(updated);
             else
-                Alert(window, "Use six hexadecimal digits after # in each color.", "Hey Genda");
+                Alert(window, "Use six hexadecimal digits after # in each color.", "Todelora");
         }));
         window.ShowDialog();
     }
@@ -1046,10 +1046,10 @@ public static class Dialogs
     // ---------- Themed message box ----------
 
     /// <summary>
-    /// A message box in Hey Genda's style (themed title bar, shared buttons) that returns the same results as
+    /// A message box in Todelora's style (themed title bar, shared buttons) that returns the same results as
     /// <see cref="MessageBox.Show(string)"/>. Falls back to the system message box before the app's resources are ready.
     /// </summary>
-    public static MessageBoxResult Alert(Window? owner, string message, string title = "Hey Genda", MessageBoxButton buttons = MessageBoxButton.OK, MessageBoxImage image = MessageBoxImage.None)
+    public static MessageBoxResult Alert(Window? owner, string message, string title = "Todelora", MessageBoxButton buttons = MessageBoxButton.OK, MessageBoxImage image = MessageBoxImage.None)
     {
         owner ??= Application.Current?.Windows.OfType<Window>().FirstOrDefault(window => window.IsActive) ?? Application.Current?.MainWindow;
         if (owner is null || !owner.IsLoaded || Application.Current?.TryFindResource("SecondaryButton") is null)
@@ -1111,7 +1111,7 @@ public static class Dialogs
         return result;
     }
 
-    public static MessageBoxResult Alert(string message, string title = "Hey Genda", MessageBoxButton buttons = MessageBoxButton.OK, MessageBoxImage image = MessageBoxImage.None) =>
+    public static MessageBoxResult Alert(string message, string title = "Todelora", MessageBoxButton buttons = MessageBoxButton.OK, MessageBoxImage image = MessageBoxImage.None) =>
         Alert(null, message, title, buttons, image);
 
     /// <summary>What Settings → Features says when the open note could not be saved before turning Notes off.</summary>
@@ -1121,7 +1121,7 @@ public static class Dialogs
         + " or turn Notes off without saving the latest edits.";
 
     /// <summary>
-    /// A question with its own answers, in Hey Genda's style: returns the index of the chosen answer, or -1 when the
+    /// A question with its own answers, in Todelora's style: returns the index of the chosen answer, or -1 when the
     /// dialog is closed. The first answer is the default (Enter); Esc picks the second.
     /// </summary>
     public static int Choose(Window owner, string message, string title, params string[] answers)
@@ -1154,7 +1154,7 @@ public static class Dialogs
     // ---------- Shared dialog frame and building blocks ----------
 
     /// <summary>
-    /// Creates a Hey Genda dialog: themed native title bar, a body (scrolling unless <paramref name="scroll"/> is false)
+    /// Creates a Todelora dialog: themed native title bar, a body (scrolling unless <paramref name="scroll"/> is false)
     /// and a footer for actions that appears once <see cref="Footer"/> is used.
     /// </summary>
     internal static Window Create(string title, Window owner, double width, double height = 640, bool scroll = true, bool sizeToContent = false)
@@ -1314,7 +1314,7 @@ public static class Dialogs
             }
             catch (Exception ex)
             {
-                Alert(Window.GetWindow(button), ex.Message, "Hey Genda");
+                Alert(Window.GetWindow(button), ex.Message, "Todelora");
             }
         };
         return button;

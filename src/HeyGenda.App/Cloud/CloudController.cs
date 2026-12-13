@@ -8,7 +8,7 @@ using HeyGenda.Core.Mail;
 namespace HeyGenda.App.Cloud;
 
 /// <summary>
-/// UI side of the optional Hey Genda cloud: the To-do status indicator, background Cloud Sync (every few minutes and
+/// UI side of the optional Todelora cloud: the To-do status indicator, background Cloud Sync (every few minutes and
 /// shortly after a local change) and the Mail Archive action. Everything here is a no-op until the user signs in and
 /// turns Cloud Sync on; local work never waits for the network.
 /// </summary>
@@ -330,7 +330,7 @@ public sealed partial class CloudController : ObservableObject
         if (Account is null)
             return "Cloud features are not available.";
         if (!await Account.IsSignedInAsync(CancellationToken.None))
-            return "Sign in to your Hey Genda account first (Settings → Cloud).";
+            return "Sign in to your Todelora account first (Settings → Cloud).";
         var mail = _services.Config.Accounts.FirstOrDefault(a => a.Id == message.AccountId);
         if (mail is null || message.Uid <= 0)
             return "This message cannot be archived.";

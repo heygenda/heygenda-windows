@@ -2,7 +2,7 @@ using HeyGenda.Core.Ports;
 
 namespace HeyGenda.Core.Sync;
 
-/// <summary>Where one mail account's sync with its provider stands (Mail UI spec §7.1). Separate from Hey Genda Cloud sync.</summary>
+/// <summary>Where one mail account's sync with its provider stands (Mail UI spec §7.1). Separate from Todelora Cloud sync.</summary>
 public enum AccountSyncState { NotSynced, Syncing, UpToDate, Offline, NeedsSignIn, Blocked, Error }
 
 /// <summary>One account's provider sync: its state, the last success and attempt, and a short reason when it failed.</summary>

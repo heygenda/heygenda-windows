@@ -19,7 +19,7 @@ public static class TodoPrinter
         document.PageHeight = dialog.PrintableAreaHeight;
         document.PagePadding = new Thickness(56);
         document.ColumnWidth = double.PositiveInfinity;
-        dialog.PrintDocument(((IDocumentPaginatorSource)document).DocumentPaginator, "Hey Genda – " + title);
+        dialog.PrintDocument(((IDocumentPaginatorSource)document).DocumentPaginator, "Todelora – " + title);
         _ = owner;
     }
 

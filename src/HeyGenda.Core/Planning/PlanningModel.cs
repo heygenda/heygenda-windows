@@ -139,7 +139,7 @@ public static class PlanningModel
     };
 
     // The inline unlock banner (analytics spec §8.2): the same words on every client.
-    public const string GateAccountTitle = "Unlock Magic with an Hey Genda account";
+    public const string GateAccountTitle = "Unlock Magic with a Todelora account";
     public const string GateAccountBody = "Create an account or sign in, then choose a plan to use AI-powered productivity features. Your existing local tasks, notes and other data stay on your device unless you choose to synchronize them.";
     public const string GatePlanTitle = "Plan for me is part of Personal and Friends & Family";
     public const string GatePlanBody = "Your plan doesn't include AI features. Your tasks and lists are not affected. Payments are not open yet; plans can't be bought in the app.";

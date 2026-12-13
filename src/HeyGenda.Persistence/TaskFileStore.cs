@@ -3,7 +3,7 @@ using HeyGenda.Core.Tasks;
 namespace HeyGenda.Persistence;
 
 /// <summary>
-/// Copies files attached to tasks into Hey Genda's data folder (task-files\&lt;task id&gt;\&lt;random name&gt;) so a task never
+/// Copies files attached to tasks into Todelora's data folder (task-files\&lt;task id&gt;\&lt;random name&gt;) so a task never
 /// depends on the original file staying where it was. Uses the same naming as mail attachment files. Each file also
 /// gets its SHA-256 (its id in cloud storage); files downloaded from the cloud are kept as task-files\cloud\&lt;sha256&gt;.
 /// </summary>

@@ -984,7 +984,7 @@ public partial class TodoView : UserControl
             return;
         if (handoff.Policy != AttachmentOpenPolicy.Open)
         {
-            model.Error("For your safety, Hey Genda doesn't open programs, scripts, shortcuts or unrecognised files. Save it and check it first.");
+            model.Error("For your safety, Todelora doesn't open programs, scripts, shortcuts or unrecognised files. Save it and check it first.");
             SaveAttachment(model, handoff);
             return;
         }

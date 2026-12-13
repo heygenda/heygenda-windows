@@ -35,7 +35,7 @@ public sealed record CloudEntitlements(
 
 public sealed record CloudDevice(string Id, string Name, string Platform, DateTimeOffset LastSeen, bool Current);
 
-/// <summary>Optional Hey Genda account: email one-time-code sign-in. The local apps never need it.</summary>
+/// <summary>Optional Todelora account: email one-time-code sign-in. The local apps never need it.</summary>
 public sealed class CloudAccount(CloudApi api, ICloudSyncStore store)
 {
     public CloudApi Api => api;

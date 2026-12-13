@@ -1,4 +1,4 @@
-# Renders the Hey Genda setup wizard images from bird-1024.png (the transparent logo cutout).
+# Renders the Todelora setup wizard images from bird-1024.png (the transparent logo cutout).
 # Output: wizard-<w>.bmp (Welcome/Finish side panel) and small-<s>.bmp (page header), one per Windows DPI scale,
 # plus docs/images/heygenda-banner.png for the README.
 # Run with Windows PowerShell:  powershell -NoProfile -ExecutionPolicy Bypass -File installer\branding\make-branding.ps1

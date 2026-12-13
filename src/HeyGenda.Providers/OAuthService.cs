@@ -85,7 +85,7 @@ public sealed class OAuthService : ITokenRefresher
     public async Task<SecretBundle> SignInAsync(AccountConfig account, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(account.Kind == AccountKind.Gmail ? _clients.GoogleClientId : _clients.MicrosoftClientId))
-            throw new InvalidOperationException("Add the public OAuth client id in Settings before signing in. Hey Genda does not ship a client secret.");
+            throw new InvalidOperationException("Add the public OAuth client id in Settings before signing in. Todelora does not ship a client secret.");
 
         var existing = new SecretBundle();
         if (account.Kind == AccountKind.Gmail)

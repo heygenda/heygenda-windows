@@ -1,11 +1,11 @@
 # Package test of the dev setup (Todo-first desktop spec §11: T01, T03-T07 silent part, T13, T17, T27): installs, updates
 # and reinstalls the real HeyGenda-dev-setup.exe silently for the runner's own Windows user, then asks the installed
 # app which modules it uses (--report-features). Runs only on a throwaway GitHub-hosted runner: it deletes the
-# Hey Genda Dev data folder of the user it runs as.
+# Todelora Dev data folder of the user it runs as.
 #   ./installer/test-setup.ps1 [-Setup artifacts/HeyGenda-dev-setup.exe]
 param([string]$Setup = "artifacts/HeyGenda-dev-setup.exe")
 $ErrorActionPreference = "Stop"
-if ($env:RUNNER_ENVIRONMENT -ne "github-hosted") { throw "Runs only on a GitHub-hosted runner (it deletes the Hey Genda Dev data folder)." }
+if ($env:RUNNER_ENVIRONMENT -ne "github-hosted") { throw "Runs only on a GitHub-hosted runner (it deletes the Todelora Dev data folder)." }
 $Setup = (Resolve-Path $Setup).Path
 $data = Join-Path $env:LOCALAPPDATA "alondra1-dev"   # BuildEnvironment.DataFolder of the dev build
 $dir = Join-Path $env:RUNNER_TEMP "heygenda-dev-app"
@@ -116,7 +116,7 @@ try {
     Expect "T17 second user, exit code" $code 0
     $otherProfile = (Get-CimInstance Win32_UserProfile | Where-Object { $_.LocalPath -like "*\$user*" } | Select-Object -First 1).LocalPath
     if (-not $otherProfile) { throw "no profile for the second Windows user" }
-    $otherApp = Join-Path $otherProfile "AppData\Local\Programs\Hey Genda Dev\HeyGenda.exe"
+    $otherApp = Join-Path $otherProfile "AppData\Local\Programs\Todelora Dev\HeyGenda.exe"
     Expect "T17 second user's own installation" (Test-Path $otherApp) $true
     Expect "T17 second user's app, exit code" (Invoke-AsUser $otherApp "--report-features --exit") 0
     $otherLog = Join-Path $otherProfile "AppData\Local\$(Split-Path $data -Leaf)\logs\setup.log"

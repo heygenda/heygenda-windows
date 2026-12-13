@@ -6,7 +6,7 @@ using System.Windows.Media;
 namespace HeyGenda.App.Controls;
 
 /// <summary>
-/// Draws one icon from the Hey Genda icon family (Themes/Icons.xaml) as a stroked vector at 16, 20, or 24 px.
+/// Draws one icon from the Todelora icon family (Themes/Icons.xaml) as a stroked vector at 16, 20, or 24 px.
 /// The stroke uses the inherited text color, so icons follow hover, selected, disabled, and theme changes like text.
 /// Icons are decorative: put the accessible name on the button that contains them.
 /// </summary>

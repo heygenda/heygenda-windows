@@ -212,7 +212,7 @@ public class UiDesignTests
     public void Wordmark_is_two_tone_live_text_with_one_accessible_name()
     {
         string? text = null, name = null, weight = null;
-        object? hey = null, genda = null;
+        object? primary = null, accent = null;
         var thread = new Thread(() =>
         {
             var wordmark = new HeyGenda.App.Controls.Wordmark();
@@ -220,18 +220,18 @@ public class UiDesignTests
             text = string.Concat(runs.Select(run => run.Text));
             name = System.Windows.Automation.AutomationProperties.GetName(wordmark);
             weight = wordmark.FontWeight.ToString();
-            hey = runs[0].ReadLocalValue(System.Windows.Documents.TextElement.ForegroundProperty);
-            genda = runs[^1].ReadLocalValue(System.Windows.Documents.TextElement.ForegroundProperty);
+            primary = runs[0].ReadLocalValue(System.Windows.Documents.TextElement.ForegroundProperty);
+            accent = runs[^1].ReadLocalValue(System.Windows.Documents.TextElement.ForegroundProperty);
         });
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
         thread.Join();
-        Assert.Equal("Hey Genda", text);
-        Assert.Equal("Hey Genda", name);
+        Assert.Equal("Todelora", text);
+        Assert.Equal("Todelora", name);
         Assert.Equal("SemiBold", weight);
         // Theme brushes by reference, so the colors follow light and dark: primary text, then accent text (link token).
-        Assert.Equal("TextBrush", ResourceKey(hey));
-        Assert.Equal("BlueBrush", ResourceKey(genda));
+        Assert.Equal("TextBrush", ResourceKey(primary));
+        Assert.Equal("BlueBrush", ResourceKey(accent));
 
         static string? ResourceKey(object? value) =>
             value?.GetType().GetProperty("ResourceKey", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic)?.GetValue(value) as string;
@@ -273,7 +273,7 @@ public class UiDesignTests
         Check("MutedBrush", "SubtleBrush", 4.5);
         Check("BlueBrush", "SelectedBrush", 4.5);
         Check("BlueBrush", "SurfaceBrush", 4.5);
-        Check("BlueBrush", "ChromeBrush", 4.5);        // "Genda" of the header wordmark (D-029)
+        Check("BlueBrush", "ChromeBrush", 4.5);        // "lora" of the header wordmark (D-029, D-040)
         Check("OnBrandBrush", "BrandBrush", 4.5);
         Check("DangerBrush", "SurfaceBrush", 4.5);
         Check("SuccessBrush", "SurfaceBrush", 3);

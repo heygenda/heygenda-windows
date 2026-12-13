@@ -48,7 +48,7 @@ public sealed class ZeroToVisibilityConverter : IValueConverter
         throw new NotSupportedException();
 }
 
-/// <summary>Maps a mail folder name to its Hey Genda icon.</summary>
+/// <summary>Maps a mail folder name to its Todelora icon.</summary>
 public sealed class FolderIconConverter : IValueConverter
 {
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => (value as string) switch

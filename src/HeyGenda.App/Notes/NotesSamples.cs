@@ -65,7 +65,7 @@ public static class NotesSamples
               PICTURE
               {"type":"blockquote","content":[{"type":"paragraph","content":[{"type":"text","text":"Everything works offline; Cloud Sync is optional."}]}]}
             ]}
-            """.Replace("PICTURE", picture is null ? "" : "{\"type\":\"image\",\"attrs\":{\"assetId\":\"" + picture + "\",\"width\":96,\"alignment\":\"left\",\"caption\":\"Hey Genda\"}},", StringComparison.Ordinal));
+            """.Replace("PICTURE", picture is null ? "" : "{\"type\":\"image\",\"attrs\":{\"assetId\":\"" + picture + "\",\"width\":96,\"alignment\":\"left\",\"caption\":\"Todelora\"}},", StringComparison.Ordinal));
         var first = await board.CreateAsync(work.Id, "Project kickoff", kickoff, text: "Goals\nShip the Notes module by Friday.", assets: picture is null ? null : [picture]);
         await board.SetFavoriteAsync([first.Id], true);
         await board.CreateAsync(null, "Groceries", Parse("""

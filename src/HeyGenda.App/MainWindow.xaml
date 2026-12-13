@@ -6,7 +6,7 @@
         xmlns:notes="clr-namespace:HeyGenda.App.Notes"
         xmlns:ui="clr-namespace:HeyGenda.App.Controls"
         xmlns:app="clr-namespace:HeyGenda.App"
-        Title="Hey Genda"
+        Title="Todelora"
         Width="1180" Height="760" MinWidth="360" MinHeight="480"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None" ResizeMode="CanResize"
@@ -92,7 +92,7 @@
         </StackPanel>
 
         <!-- Shared search (Mail UI spec §8): the scope button says what is searched (this folder or module, all mail, or
-             all of Hey Genda); the box filters the module in place or shows grouped results below. -->
+             all of Todelora); the box filters the module in place or shows grouped results below. -->
         <Grid x:Name="SearchArea" Grid.Column="2" MaxWidth="560" MinWidth="200" Margin="0,0,12,0" VerticalAlignment="Center" HorizontalAlignment="Stretch"
               Visibility="{Binding ShowSearchBox, Converter={StaticResource BoolVis}}">
           <Grid.ColumnDefinitions>
@@ -165,7 +165,7 @@
               <DockPanel DockPanel.Dock="Bottom" Margin="14,4,10,10" Visibility="{Binding Search.CoversMail, Converter={StaticResource BoolVis}}">
                 <Button DockPanel.Dock="Right" Style="{StaticResource QuietButton}" Height="28" MinHeight="28" Padding="10,0" FontSize="12"
                         Content="Search the cloud archive…" Click="SearchArchive_Click"
-                        ToolTip="Search your Hey Genda Cloud Mail Archive for the same words (paid plans; sends the query to Hey Genda Cloud)."/>
+                        ToolTip="Search your Todelora Cloud Mail Archive for the same words (paid plans; sends the query to Todelora Cloud)."/>
                 <TextBlock Text="Not searched here: the cloud archive and your mail servers." FontSize="11" TextWrapping="Wrap" VerticalAlignment="Center"
                            Foreground="{DynamicResource MutedBrush}"/>
               </DockPanel>

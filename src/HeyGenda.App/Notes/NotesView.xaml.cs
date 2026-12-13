@@ -409,7 +409,7 @@ public partial class NotesView : UserControl
         try
         {
             var count = await Model!.ImportAccountNotesAsync();
-            Dialogs.Alert(Owner, count == 0 ? "No new notes were found in your mail accounts." : $"{count} notes were copied into Hey Genda Notes. The originals were not changed.", "Notes");
+            Dialogs.Alert(Owner, count == 0 ? "No new notes were found in your mail accounts." : $"{count} notes were copied into Todelora Notes. The originals were not changed.", "Notes");
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {

@@ -10,7 +10,7 @@ namespace HeyGenda.App;
 ///                                Settings → Import configuration. Secrets are never imported this way.
 ///   --import-passwords=&lt;file&gt;  reads mail passwords from a local test file (USER1=… PASSWORD1=… lines, the format of
 ///                                HEYGENDA_LIVE_MAIL_FILE) and saves them with DPAPI for the accounts whose address matches.
-///   --import-todo=&lt;file&gt;       adds tasks and lists from an Hey Genda to-do JSON document (the Tasks → Import format and
+///   --import-todo=&lt;file&gt;       adds tasks and lists from a Todelora to-do JSON document (the Tasks → Import format and
 ///                                validation; new identifiers, nothing existing changes). Tasks without a list go to the
 ///                                default list. Used for marketing captures in a throwaway --home folder (AL1-SPEC-0014 §9).
 ///   --report-features         writes the optional modules in effect for this Windows user and where the choice came

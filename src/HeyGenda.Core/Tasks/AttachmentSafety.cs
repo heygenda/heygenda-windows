@@ -47,7 +47,7 @@ public static class AttachmentSafety
         return Matches(kind, head) ? AttachmentOpenPolicy.Open : AttachmentOpenPolicy.SaveOnly;
     }
 
-    /// <summary>A file name safe to create in a folder of Hey Genda's: no folders, no reserved or invalid characters, at most 120 characters, extension kept.</summary>
+    /// <summary>A file name safe to create in a folder of Todelora's: no folders, no reserved or invalid characters, at most 120 characters, extension kept.</summary>
     public static string CleanName(string fileName)
     {
         var name = fileName.Replace('\\', '/');

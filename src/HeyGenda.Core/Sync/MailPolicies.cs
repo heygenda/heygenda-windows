@@ -81,7 +81,7 @@ public static class Pop3Policy
         uidlSupported && enabled && consented && durableCommit;
 
     public static string DegradedDedupNotice =>
-        "This POP server does not provide UIDL. Hey Genda cannot reliably tell messages apart, so delete-after-download stays off until you confirm that duplicates are acceptable.";
+        "This POP server does not provide UIDL. Todelora cannot reliably tell messages apart, so delete-after-download stays off until you confirm that duplicates are acceptable.";
 }
 
 public static class SmtpStateMachine

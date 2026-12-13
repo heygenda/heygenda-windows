@@ -5,12 +5,12 @@
 #   2. Cancel on a new profile: tick Mail and Notes, Cancel, confirm. Nothing is installed and nothing is written.
 #   3. Cancel over a profile that already chose: the page is skipped and the saved choice is byte for byte unchanged.
 #   4. Keyboard only (T26): Enter, Alt+B, arrows and space take the wizard through a Notes-only install.
-# Runs only on a throwaway GitHub-hosted runner (it deletes the Hey Genda Dev data folder of the user it runs as) with
+# Runs only on a throwaway GitHub-hosted runner (it deletes the Todelora Dev data folder of the user it runs as) with
 # Windows PowerShell 5.1 (System.Windows.Automation):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File installer/test-setup-wizard.ps1 [-Setup artifacts/HeyGenda-dev-setup.exe]
 param([string]$Setup = "artifacts/HeyGenda-dev-setup.exe")
 $ErrorActionPreference = "Stop"
-if ($env:RUNNER_ENVIRONMENT -ne "github-hosted") { throw "Runs only on a GitHub-hosted runner (it deletes the Hey Genda Dev data folder)." }
+if ($env:RUNNER_ENVIRONMENT -ne "github-hosted") { throw "Runs only on a GitHub-hosted runner (it deletes the Todelora Dev data folder)." }
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms
 $Setup = (Resolve-Path $Setup).Path
 $data = Join-Path $env:LOCALAPPDATA "alondra1-dev"
@@ -38,12 +38,12 @@ Add-Type -Namespace HeyGendaTest -Name Win -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
 '@
 
-# The wizard window ("Setup - Hey Genda Dev"; it belongs to the setup's own child process).
+# The wizard window ("Setup - Todelora Dev"; it belongs to the setup's own child process).
 function Wizard {
     $until = (Get-Date).AddSeconds(60)
     while ((Get-Date) -lt $until) {
         foreach ($w in $AE::RootElement.FindAll($Scope::Children, $True_)) {
-            if ($w.Current.Name -like "Setup - Hey Genda Dev*") { return $w }
+            if ($w.Current.Name -like "Setup - Todelora Dev*") { return $w }
         }
         Start-Sleep -Milliseconds 250
     }
@@ -155,7 +155,7 @@ function ConfirmCancel {
 Reset
 $process = StartWizard @()
 $w = Wizard
-WaitPage $w "Welcome to Hey Genda"
+WaitPage $w "Welcome to Todelora"
 Click $w "Next*"
 WaitPage $w "Select Destination Location"
 Click $w "Next*"
@@ -175,9 +175,9 @@ Click $w "Next*"
 WaitPage $w "Ready to Install"
 Expect "T07 nothing written before installing" (Test-Path $handoff) $false
 Click $w "Install"
-WaitPage $w "Hey Genda is ready"
+WaitPage $w "Todelora is ready"
 Expect "T07 Back and Next kept the choice (hand-off)" ((Get-Content $handoff -Raw).Trim()) '{"schemaVersion":1,"modules":{"todo":true,"mail":true,"notes":false},"origin":"installer"}'
-# Finish ("Launch Hey Genda" stays ticked, as most users leave it), close that app, then ask the installed app.
+# Finish ("Launch Todelora" stays ticked, as most users leave it), close that app, then ask the installed app.
 Click $w "Finish"
 $process.WaitForExit(60000) | Out-Null
 Expect "T07 setup exit code" $process.ExitCode 0
@@ -196,7 +196,7 @@ Expect "T07 installed app uses the choice" ((Select-String -Path $log -Pattern "
 Reset
 $process = StartWizard @()
 $w = Wizard
-WaitPage $w "Welcome to Hey Genda"
+WaitPage $w "Welcome to Todelora"
 Click $w "Next*"
 WaitPage $w "Select Destination Location"
 Click $w "Next*"
@@ -220,7 +220,7 @@ $saved = '{"schemaVersion":1,"modules":{"todo":true,"mail":false,"notes":true},"
 $before = (Get-FileHash (Join-Path $data "features.json")).Hash
 $process = StartWizard @()
 $w = Wizard
-WaitPage $w "Welcome to Hey Genda"
+WaitPage $w "Welcome to Todelora"
 Click $w "Next*"
 WaitPage $w "Select Destination Location"
 Click $w "Next*"
@@ -245,7 +245,7 @@ function Keys($Wizard, [string]$Keys) {
 Reset
 $process = StartWizard @()
 $w = Wizard
-WaitPage $w "Welcome to Hey Genda"
+WaitPage $w "Welcome to Todelora"
 Keys $w "{ENTER}"
 WaitPage $w "Select Destination Location"
 Keys $w "{ENTER}"
@@ -262,7 +262,7 @@ WaitPage $w "Select Additional Tasks"
 Keys $w "{ENTER}"
 WaitPage $w "Ready to Install"
 Keys $w "{ENTER}"
-WaitPage $w "Hey Genda is ready"
+WaitPage $w "Todelora is ready"
 Expect "T26 keyboard only: Notes chosen with arrows and space, kept across Alt+B (hand-off)" ((Get-Content $handoff -Raw).Trim()) '{"schemaVersion":1,"modules":{"todo":true,"mail":false,"notes":true},"origin":"installer"}'
 Keys $w "{ENTER}"
 $process.WaitForExit(60000) | Out-Null

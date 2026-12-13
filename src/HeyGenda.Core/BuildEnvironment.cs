@@ -13,7 +13,7 @@ public static class BuildEnvironment
 #if HEYGENDA_DEV
     public const string Name = "dev";
 
-    public const string DisplayName = "Hey Genda Dev";
+    public const string DisplayName = "Todelora Dev";
     /// <summary>Folder below %LOCALAPPDATA%: dev data never mixes with an installed prod app.</summary>
     public const string DataFolder = "alondra1-dev";
     public const string ApiOrigin = "https://api.heygenda.dev";
@@ -26,7 +26,7 @@ public static class BuildEnvironment
 #else
     public const string Name = "prod";
 
-    public const string DisplayName = "Hey Genda";
+    public const string DisplayName = "Todelora";
     public const string DataFolder = "heygenda";
     public const string ApiOrigin = "https://api.heygenda.com";
     /// <summary>The public website (plans, help) of this environment.</summary>

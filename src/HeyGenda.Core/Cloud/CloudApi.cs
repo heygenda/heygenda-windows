@@ -40,7 +40,7 @@ public sealed class SecretStoreTokens(ISecretStore secrets) : ICloudTokens
 }
 
 /// <summary>
-/// Minimal client of the Hey Genda API (heygenda-backend contract/openapi.yaml). Bearer auth with one refresh at a time,
+/// Minimal client of the Todelora API (heygenda-backend contract/openapi.yaml). Bearer auth with one refresh at a time,
 /// X-Request-ID on every request, HTTPS only except for a local development server. Bodies are never logged.
 /// </summary>
 public sealed class CloudApi
@@ -84,11 +84,11 @@ public sealed class CloudApi
         }
         catch (HttpRequestException)
         {
-            throw new CloudApiException(0, "NETWORK", "The Hey Genda cloud could not be reached.");
+            throw new CloudApiException(0, "NETWORK", "The Todelora cloud could not be reached.");
         }
         catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            throw new CloudApiException(0, "NETWORK", "The Hey Genda cloud did not answer in time.");
+            throw new CloudApiException(0, "NETWORK", "The Todelora cloud did not answer in time.");
         }
     }
 
@@ -176,7 +176,7 @@ public sealed class CloudApi
                 return null;
             }
 
-            throw new CloudApiException((int)response.StatusCode, "NETWORK", "The Hey Genda cloud is not available right now.");
+            throw new CloudApiException((int)response.StatusCode, "NETWORK", "The Todelora cloud is not available right now.");
         }
         finally
         {

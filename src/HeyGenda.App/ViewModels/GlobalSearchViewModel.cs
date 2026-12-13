@@ -135,7 +135,7 @@ public sealed partial class GlobalSearchViewModel : ObservableObject
     {
         SearchReach.All => $"Searching {SearchScopes.Names(Available())} on this PC. Choose to search only this module.",
         SearchReach.AllMail => "Searching mail in every account and folder kept on this PC.",
-        _ => Module == SearchModule.Mail ? $"Searching {_mailScopeLabel()}. Choose to search all mail or all of Hey Genda." : $"Searching {SearchScopes.ModuleName(Module)}. Choose to search all of Hey Genda.",
+        _ => Module == SearchModule.Mail ? $"Searching {_mailScopeLabel()}. Choose to search all mail or all of Todelora." : $"Searching {SearchScopes.ModuleName(Module)}. Choose to search all of Todelora.",
     };
 
     public string ScopeAccessName => $"Search scope: {ScopeLabel}";
@@ -264,5 +264,5 @@ public sealed partial class GlobalSearchViewModel : ObservableObject
     }
 
     private string Describe(IReadOnlyList<SearchModule> modules) =>
-        modules.Count > 1 ? "all of Hey Genda" : Reach == SearchReach.AllMail ? "all mail" : SearchScopes.ModuleName(modules[0]);
+        modules.Count > 1 ? "all of Todelora" : Reach == SearchReach.AllMail ? "all mail" : SearchScopes.ModuleName(modules[0]);
 }

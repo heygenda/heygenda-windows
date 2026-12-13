@@ -52,7 +52,7 @@ public static class ShellWindow
     private const int DwmTextColor = 36;
 
     /// <summary>
-    /// Makes a standard (native) title bar follow the Hey Genda theme: dark mode on Windows 10 2004 and later, and on
+    /// Makes a standard (native) title bar follow the Todelora theme: dark mode on Windows 10 2004 and later, and on
     /// Windows 11 the exact caption, title text, and border colors of the current palette. The title bar stays native,
     /// so snapping, resizing, keyboard, and accessibility behave as usual. Unsupported attributes are ignored by Windows.
     /// </summary>

@@ -10,7 +10,7 @@ public class DiagnosticsTests
     {
         var text = Diagnostics.Text(new("1.3.0", "dev", "Microsoft Windows NT 10.0.26100.0", true, true, "Synced",
             new DateTimeOffset(2026, 11, 26, 18, 0, 0, TimeSpan.Zero), 2));
-        Assert.Contains("Hey Genda for Windows 1.3.0 (dev)", text);
+        Assert.Contains("Todelora for Windows 1.3.0 (dev)", text);
         Assert.Contains("Cloud Sync: on, state Synced, last synced 2026-11-26T18:00:00Z", text);
         Assert.Contains("Changes waiting to sync: 2", text);
         Assert.DoesNotContain("@", text);

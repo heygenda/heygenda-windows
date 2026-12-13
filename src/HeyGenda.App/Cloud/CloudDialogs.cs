@@ -22,14 +22,14 @@ public static class CloudDialogs
     {
         var cloud = model.Cloud;
         page.Children.Clear();
-        page.Children.Add(Dialogs.Title("Hey Genda account & Cloud"));
+        page.Children.Add(Dialogs.Title("Todelora account & Cloud"));
         if (!cloud.Available || cloud.Account is null)
         {
             page.Children.Add(Dialogs.Note("Cloud features are not available: the to-do database could not be opened or the cloud address is invalid. Mail, calendar, notes and tasks keep working on this PC."));
             return;
         }
 
-        page.Children.Add(Dialogs.Note("Optional. Hey Genda works fully on this PC without an account. A paid plan adds Cloud Sync of your tasks with your other devices, and a cloud Mail Archive."));
+        page.Children.Add(Dialogs.Note("Optional. Todelora works fully on this PC without an account. A paid plan adds Cloud Sync of your tasks with your other devices, and a cloud Mail Archive."));
         async Task Redraw() => await RenderAsync(page, model);
 
         if (!await cloud.Account.IsSignedInAsync(CancellationToken.None))
@@ -53,7 +53,7 @@ public static class CloudDialogs
         }
         catch (CloudApiException ex)
         {
-            loading.Text = ex.IsNetwork ? "The Hey Genda cloud cannot be reached right now. Your data on this PC is not affected." : ex.Message;
+            loading.Text = ex.IsNetwork ? "The Todelora cloud cannot be reached right now. Your data on this PC is not affected." : ex.Message;
             page.Children.Add(Dialogs.ButtonRow(Dialogs.Button("Try again", Redraw), Dialogs.Button("Log out", async () => { await cloud.LogoutAsync(); await Redraw(); })));
             return;
         }
@@ -155,7 +155,7 @@ public static class CloudDialogs
         // ---- Mail Archive
         page.Children.Add(Dialogs.Subtitle("Mail Archive"));
         page.Children.Add(Dialogs.Note(rights.Archive
-            ? $"{rights.ArchiveMessages} messages ({rights.ArchiveBytes / 1024d / 1024d:0.0} MB) in the cloud archive. In Mail, choose More → Archive to Hey Genda Cloud. Your mailbox is never changed."
+            ? $"{rights.ArchiveMessages} messages ({rights.ArchiveBytes / 1024d / 1024d:0.0} MB) in the cloud archive. In Mail, choose More → Archive to Todelora Cloud. Your mailbox is never changed."
             : "Mail Archive is part of the paid plans."));
         if (rights.ArchiveSearch)
             page.Children.Add(Dialogs.ButtonRow(Dialogs.Button("Search the archive", () => ShowArchive(Window.GetWindow(page), cloud, space.Id))));
@@ -223,7 +223,7 @@ public static class CloudDialogs
             }
             catch (CloudApiException ex)
             {
-                feedback.Text = ex.IsNetwork ? "The Hey Genda cloud cannot be reached. Check the connection and try again." : ex.Message;
+                feedback.Text = ex.IsNetwork ? "The Todelora cloud cannot be reached. Check the connection and try again." : ex.Message;
             }
         })));
         codePanel.Children.Add(Dialogs.ButtonRow(Dialogs.Primary("Sign in", async () =>
