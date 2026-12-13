@@ -15,7 +15,7 @@ $forbidden = if ($Environment -eq "prod") {
     @("https://api.todelora.com", "https://config.todelora.com", "https://config2.todelora.com", "https://app.todelora.com",
       "https://api.heygenda.com", "https://config.heygenda.com", "https://config2.heygenda.com", "https://app.heygenda.com")
 }
-$required = if ($Environment -eq "prod") { "https://api.heygenda.com" } else { "https://api.todelora.dev" }
+$required = if ($Environment -eq "prod") { "https://api.todelora.com" } else { "https://api.todelora.dev" }
 $files = Get-ChildItem -Path $Path -Recurse -Include *.exe, *.dll -File
 if (-not $files) { throw "No binaries found in $Path" }
 $found = $false

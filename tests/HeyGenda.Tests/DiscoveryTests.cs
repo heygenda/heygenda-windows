@@ -125,6 +125,10 @@ public class DiscoveryTests
         Assert.Equal("heygenda", BuildEnvironment.DataFolder);
         Assert.DoesNotContain(".dev.", BuildEnvironment.ApiOrigin);
         Assert.All(BuildEnvironment.DiscoveryUrls, u => Assert.DoesNotContain(".dev.", u.Host));
+        // PROD on todelora.com with the prod-2026-1 signer (D-041).
+        Assert.Equal("https://api.todelora.com", BuildEnvironment.ApiOrigin);
+        Assert.All(BuildEnvironment.DiscoveryUrls, u => Assert.EndsWith(".todelora.com", u.Host));
+        Assert.Equal("prod-2026-1", Assert.Single(BuildEnvironment.TrustedKeys).KeyId);
     }
 
     private sealed class FakeServer(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler

@@ -28,13 +28,13 @@ public static class BuildEnvironment
 
     public const string DisplayName = "Todelora";
     public const string DataFolder = "heygenda";
-    public const string ApiOrigin = "https://api.heygenda.com";
+    public const string ApiOrigin = "https://api.todelora.com";
     /// <summary>The public website (plans, help) of this environment.</summary>
-    public const string WebsiteOrigin = "https://heygenda.com";
+    public const string WebsiteOrigin = "https://todelora.com";
     public static readonly Uri[] DiscoveryUrls =
-        [new("https://config.heygenda.com/manifest.json"), new("https://config2.heygenda.com/manifest.json")];
-    /// <summary>Public keys of the prod discovery signer (heygenda-infra discovery/trust/prod.json). Empty until created.</summary>
-    private const string TrustJson = """{"keys": []}""";
+        [new("https://config.todelora.com/manifest.json"), new("https://config2.todelora.com/manifest.json")];
+    /// <summary>Public keys of the prod discovery signer (todelora/infra discovery/trust/prod.json, D-041).</summary>
+    private const string TrustJson = """{"keys":[{"key_id":"prod-2026-1","environment":"prod","public_key":"qkswcVQ7qIKddpFhr/IMJ4kDwev5ZxByITr0Gh7UbSE="}]}""";
 #endif
 
     public static bool IsDev => Name == "dev";
