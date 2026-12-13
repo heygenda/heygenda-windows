@@ -39,6 +39,10 @@ public static class BuildEnvironment
 
     public static bool IsDev => Name == "dev";
 
+    /// <summary>Zones of each environment: Todelora first (AL1-SPEC-0028), then the earlier names installed builds use.</summary>
+    private static readonly string[] DevZones = ["todelora.dev", "heygenda.dev", "alondra1.dev"];
+    private static readonly string[] ProdZones = ["todelora.com", "heygenda.com"];
+
     /// <summary>The bundled endpoint list used before any manifest was verified. It expires: an old build that never
     /// reached discovery stops authorising this route rather than trusting it forever.</summary>
     public static readonly DateTimeOffset BootstrapValidUntil = new(2027, 12, 31, 0, 0, 0, TimeSpan.Zero);
@@ -59,8 +63,8 @@ public static class BuildEnvironment
         if (address.Scheme != Uri.UriSchemeHttps)
             return false;
         var host = address.Host.ToLowerInvariant();
-        var isDevHost = host is "heygenda.dev" or "alondra1.dev" || host.EndsWith(".heygenda.dev", StringComparison.Ordinal) || host.EndsWith(".alondra1.dev", StringComparison.Ordinal);
-        var isProdHost = !isDevHost && (host == "heygenda.com" || host.EndsWith(".heygenda.com", StringComparison.Ordinal));
+        var isDevHost = DevZones.Any(z => host == z || host.EndsWith("." + z, StringComparison.Ordinal));
+        var isProdHost = !isDevHost && ProdZones.Any(z => host == z || host.EndsWith("." + z, StringComparison.Ordinal));
         return IsDev ? !isProdHost : !isDevHost;
     }
 }
