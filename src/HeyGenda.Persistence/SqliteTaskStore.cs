@@ -42,7 +42,7 @@ public sealed partial class SqliteTaskStore : ITaskStore, ICloudSyncStore, IAsyn
             if (version > SchemaVersion)
             {
                 await connection.DisposeAsync().ConfigureAwait(false);
-                throw new TodoStorageException($"The to-do database was written by a newer Hey Genda (schema {version}). This version supports {SchemaVersion}. The file was not changed.");
+                throw new TodoStorageException($"The to-do database was written by a newer Todelora (schema {version}). This version supports {SchemaVersion}. The file was not changed.");
             }
 
             if (existed && version > 0 && version < targetVersion)
@@ -231,7 +231,7 @@ public sealed partial class SqliteTaskStore : ITaskStore, ICloudSyncStore, IAsyn
         await using (var stream = File.OpenRead(backupPath))
         {
             if (await stream.ReadAsync(header, cancellationToken).ConfigureAwait(false) < 16 || System.Text.Encoding.ASCII.GetString(header, 0, 15) != "SQLite format 3")
-                throw new TodoStorageException("The file is not a Hey Genda to-do backup.");
+                throw new TodoStorageException("The file is not a Todelora to-do backup.");
         }
 
         var scratch = Path.Combine(Path.GetTempPath(), "heygenda-restore-" + Guid.NewGuid().ToString("n") + ".db");
@@ -249,7 +249,7 @@ public sealed partial class SqliteTaskStore : ITaskStore, ICloudSyncStore, IAsyn
                     throw new TodoStorageException("The backup file is damaged: " + result);
                 check.CommandText = "SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name IN ('tasks', 'task_lists')";
                 if (Convert.ToInt32(await check.ExecuteScalarAsync(cancellationToken).ConfigureAwait(false), CultureInfo.InvariantCulture) != 2)
-                    throw new TodoStorageException("The file is not a Hey Genda to-do backup.");
+                    throw new TodoStorageException("The file is not a Todelora to-do backup.");
             }
 
             var store = new SqliteTaskStore(scratch);

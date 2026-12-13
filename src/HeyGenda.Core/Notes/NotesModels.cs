@@ -33,7 +33,7 @@ public sealed class Note
     }
 }
 
-/// <summary>A reference to another Hey Genda object. Opening it checks access again; a missing target says so.</summary>
+/// <summary>A reference to another Todelora object. Opening it checks access again; a missing target says so.</summary>
 public sealed record NoteLink(string Type, string Id, string? Label = null, string? Account = null)
 {
     public const string Event = "event", Contact = "contact", Mail = "mail", Task = "task";

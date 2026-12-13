@@ -75,7 +75,7 @@ public static class TodoTransfer
         catch (JsonException ex)
         {
             var failed = new TodoImportPlan();
-            failed.Errors.Add("The file is not a valid Hey Genda to-do export: " + ex.Message);
+            failed.Errors.Add("The file is not a valid Todelora to-do export: " + ex.Message);
             return failed;
         }
 
@@ -91,7 +91,7 @@ public static class TodoTransfer
         else if (!string.Equals(document.Format, FormatName, StringComparison.Ordinal))
             errors.Add($"The file format is '{document.Format}', not '{FormatName}'.");
         else if (document.Version > CurrentVersion)
-            errors.Add($"The file was written by a newer Hey Genda (version {document.Version}). This version supports {CurrentVersion}.");
+            errors.Add($"The file was written by a newer Todelora (version {document.Version}). This version supports {CurrentVersion}.");
         else if (document.Version < 1)
             errors.Add("The file has no valid version number.");
         if (document is not null && errors.Count == 0)

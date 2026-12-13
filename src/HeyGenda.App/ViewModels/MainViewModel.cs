@@ -116,7 +116,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     /// <inheritdoc cref="MailProblem"/>
     public string? NotesProblem => _services.Features.Notes && _services.NotesStartError is { } error
-        ? $"Notes could not be opened: {error} To-do works as usual. Restart Hey Genda to try again, or turn Notes off in Settings → Features."
+        ? $"Notes could not be opened: {error} To-do works as usual. Restart Todelora to try again, or turn Notes off in Settings → Features."
         : null;
 
     /// <summary>
@@ -270,7 +270,7 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>The local rich-text Notes module.</summary>
     public HeyGenda.App.Notes.NotesViewModel Notes { get; }
 
-    /// <summary>Optional Hey Genda account, Cloud Sync and Mail Archive.</summary>
+    /// <summary>Optional Todelora account, Cloud Sync and Mail Archive.</summary>
     public HeyGenda.App.Cloud.CloudController Cloud { get; }
 
     /// <summary>Copies the selected message to the paid cloud archive; the result is shown in the reader status line.</summary>
@@ -1288,7 +1288,7 @@ public sealed partial class MainViewModel : ObservableObject
         SaveConfig();
         ReadAttachmentTextSoon();
         foreach (var detail in degraded.Distinct())
-            Dialogs.Alert(detail, "Hey Genda", MessageBoxButton.OK, MessageBoxImage.Information);
+            Dialogs.Alert(detail, "Todelora", MessageBoxButton.OK, MessageBoxImage.Information);
         await ReloadMessagesAsync().ConfigureAwait(true);
     }
 
@@ -1435,7 +1435,7 @@ public sealed partial class MainViewModel : ObservableObject
         _services.Sync.PendingCountAsync(account, CancellationToken.None);
 
     /// <summary>
-    /// Deletes an account from Hey Genda: its settings, saved password and sign-in, local mail copy, outbox, and
+    /// Deletes an account from Todelora: its settings, saved password and sign-in, local mail copy, outbox, and
     /// attachment files. Mail and organizer data on the server are not touched.
     /// </summary>
     public async Task DeleteAccountAsync(AccountConfig account)
@@ -1907,7 +1907,7 @@ public sealed partial class MainViewModel : ObservableObject
         await ReloadMessagesAsync().ConfigureAwait(true);
         await RefreshNavigationAsync().ConfigureAwait(true);
         if (reasons.Count > 0)
-            Dialogs.Alert(BulkActions.Summary(role == FolderRole.Trash ? "Deleted" : "Archived", targets.Count, done, reasons), "Hey Genda", MessageBoxButton.OK, MessageBoxImage.Information);
+            Dialogs.Alert(BulkActions.Summary(role == FolderRole.Trash ? "Deleted" : "Archived", targets.Count, done, reasons), "Todelora", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private async Task ToggleReadAsync()
@@ -2686,7 +2686,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (manual.Count < 2)
             return (false, "send-check needs two manual accounts");
         var (from, to) = (manual[0], manual[1]);
-        var token = "Hey Genda reinstall check " + Guid.NewGuid().ToString("N")[..12];
+        var token = "Todelora reinstall check " + Guid.NewGuid().ToString("N")[..12];
         var result = await Send(from, new OutgoingMail { To = [to.Address], Subject = token, TextBody = "Automatic check after a reinstall. You can delete this message." }).ConfigureAwait(true);
         if (result.Acceptance != SmtpAcceptance.Accepted)
             return (false, $"send-check: {from.DisplayName} could not send ({result.Acceptance})");
@@ -2751,7 +2751,7 @@ public sealed class WorkspaceChoice : ObservableObject
     public string Glyph { get; }
     public bool Soon { get; }
 
-    /// <summary>Hey Genda icon name (Themes/Icons.xaml).</summary>
+    /// <summary>Todelora icon name (Themes/Icons.xaml).</summary>
     public string Icon { get; }
 
     /// <summary>Placeholder of the header search for this module, or null when the module has no search.</summary>
@@ -2898,13 +2898,13 @@ public sealed class AppServices
     /// <summary>Optional usage statistics (off unless turned on in Settings; null in demo mode and without a cloud).</summary>
     public HeyGenda.Core.Telemetry.UsageStatistics? Usage { get; init; }
 
-    /// <summary>Whether an Hey Genda account is signed in now (kept by CloudController; read when an event is recorded).</summary>
+    /// <summary>Whether a Todelora account is signed in now (kept by CloudController; read when an event is recorded).</summary>
     public SignInState SignIn { get; init; } = new();
 
     /// <summary>Records one usage event when statistics are on (never otherwise).</summary>
     public void Track(HeyGenda.Core.Telemetry.UsageEvent e) => Usage?.Track(e);
 
-    /// <summary>Hey Genda's data folder (%LOCALAPPDATA%\heygenda, or a temporary folder in demo mode).</summary>
+    /// <summary>Todelora's data folder (%LOCALAPPDATA%\heygenda, or a temporary folder in demo mode).</summary>
     public string Home { get; init; } = "";
     public Stopwatch Launch { get; } = Stopwatch.StartNew();
 
@@ -3030,7 +3030,7 @@ public sealed class AppServices
     }
 
     /// <summary>
-    /// The optional Hey Genda cloud. Nothing here talks to the network until the user signs in; a bad address only
+    /// The optional Todelora cloud. Nothing here talks to the network until the user signs in; a bad address only
     /// disables the cloud features. Before the first sync, todo.db is copied to backups	odo-before-cloud-*.db.
     /// </summary>
     private static (HeyGenda.Core.Cloud.CloudApi?, HeyGenda.Core.Cloud.CloudAccount?, HeyGenda.Core.Cloud.CloudSyncEngine?,
@@ -3056,7 +3056,7 @@ public sealed class AppServices
                 var initial = discovery.Offline();
                 if (initial is null)
                 {
-                    Debug.WriteLine("Hey Genda cloud disabled: no valid endpoint list (bundled list expired and no verified manifest cached)");
+                    Debug.WriteLine("Todelora cloud disabled: no valid endpoint list (bundled list expired and no verified manifest cached)");
                     return (null, null, null, null, null);
                 }
                 endpoints = new HeyGenda.Core.Cloud.Discovery.EndpointSelector(initial.Endpoints);
@@ -3068,7 +3068,7 @@ public sealed class AppServices
                 var address = config.Cloud.EffectiveUri();
                 if (!HeyGenda.Core.BuildEnvironment.AllowsCloudAddress(address))
                 {
-                    Debug.WriteLine($"Hey Genda cloud disabled: {address.Host} is not an address of the {HeyGenda.Core.BuildEnvironment.Name} environment");
+                    Debug.WriteLine($"Todelora cloud disabled: {address.Host} is not an address of the {HeyGenda.Core.BuildEnvironment.Name} environment");
                     return (null, null, null, null, null);
                 }
                 api = new HeyGenda.Core.Cloud.CloudApi(address, new HeyGenda.Core.Cloud.SecretStoreTokens(secrets));
@@ -3084,7 +3084,7 @@ public sealed class AppServices
         }
         catch (Exception ex) when (ex is ArgumentException or UriFormatException)
         {
-            Debug.WriteLine("Hey Genda cloud disabled: " + ex.Message);
+            Debug.WriteLine("Todelora cloud disabled: " + ex.Message);
             return (null, null, null, null, null);
         }
     }
@@ -3139,7 +3139,7 @@ public sealed class AppServices
     }
 
     /// <summary>
-    /// Opens the local task database. A failure (for example a file written by a newer Hey Genda) disables only the
+    /// Opens the local task database. A failure (for example a file written by a newer Todelora) disables only the
     /// To-do workspace; mail and the other workspaces keep working.
     /// </summary>
     private static async Task<(SqliteTaskStore?, TaskFileStore?, HeyGenda.Core.Tasks.TaskBoard?, string?)> OpenTasksAsync(string root)

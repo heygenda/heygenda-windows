@@ -65,7 +65,7 @@ public static class OrganizerCopy
         "This account is for mail only. Choose a Microsoft 365 or Google account for calendar, to-do, notes, and contacts.";
 
     public const string NotesAreAppNotes =
-        "Notes are stored by Hey Genda in the account's app folder. They are not Google Keep or OneNote notes.";
+        "Notes are stored by Todelora in the account's app folder. They are not Google Keep or OneNote notes.";
 
     public const string ChatPlaceholder = "Chat is not available yet.";
 

@@ -554,7 +554,7 @@ public partial class MainWindow : Window
                 "planpreview" => () => HeyGenda.App.Tasks.PlanUi.Show(this, _model, HeyGenda.App.Tasks.PlanUi.SampleDraft()),
                 "usage" => () => Dialogs.ShowSettings(this, _model, HeyGenda.App.Tasks.PlanUi.UsageSection),
                 "list" => () => HeyGenda.App.Tasks.TodoDialogs.Prompt(this, "New list", "Name (emoji welcome)", "Untitled list"),
-                "alert" => () => Dialogs.Alert(this, "Replace the account list with this file? Existing account modes stay as they are, and saved mail is not deleted.", "Hey Genda", MessageBoxButton.OKCancel),
+                "alert" => () => Dialogs.Alert(this, "Replace the account list with this file? Existing account modes stay as they are, and saved mail is not deleted.", "Todelora", MessageBoxButton.OKCancel),
                 _ => () => { },
             };
             Shell.Snapshot.CaptureDialog(this, show, path);
@@ -762,7 +762,7 @@ public partial class MainWindow : Window
         _syncingSearch = false;
     }
 
-    /// <summary>The scope menu: this folder or module, all mail (in Mail), or all of Hey Genda. The choice is remembered.</summary>
+    /// <summary>The scope menu: this folder or module, all mail (in Mail), or all of Todelora. The choice is remembered.</summary>
     private void SearchScope_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not Button { ContextMenu: { } menu } button)
@@ -779,7 +779,7 @@ public partial class MainWindow : Window
         Add(_model.IsMail ? $"This folder: {_model.ScopeTitle}" : $"Only {SearchScopes.ModuleName(search.Module)}", SearchReach.Module);
         if (_model.IsMail)
             Add("All mail (every account and folder on this PC)", SearchReach.AllMail);
-        Add($"All of Hey Genda ({string.Join(", ", SearchScopes.AllModules.Where(m => _model.IsWorkspaceOn(SearchScopes.WorkspaceOf(m))).Select(SearchScopes.ModuleName))})", SearchReach.All);
+        Add($"All of Todelora ({string.Join(", ", SearchScopes.AllModules.Where(m => _model.IsWorkspaceOn(SearchScopes.WorkspaceOf(m))).Select(SearchScopes.ModuleName))})", SearchReach.All);
         menu.PlacementTarget = button;
         menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
         menu.IsOpen = true;
@@ -1216,7 +1216,7 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// The cloud archive is searched only when asked, and only when signed in with a plan that includes it; the query
-    /// goes to Hey Genda Cloud then and never for local searches.
+    /// goes to Todelora Cloud then and never for local searches.
     /// </summary>
     private async void SearchArchive_Click(object sender, RoutedEventArgs e)
     {
@@ -1227,7 +1227,7 @@ public partial class MainWindow : Window
         {
             if (cloud.Account is null || !await cloud.Account.IsSignedInAsync(CancellationToken.None))
             {
-                Dialogs.Alert(this, "The cloud archive needs an Hey Genda account. Sign in under Settings → Cloud. Local search works without it.", "Cloud Mail Archive");
+                Dialogs.Alert(this, "The cloud archive needs a Todelora account. Sign in under Settings → Cloud. Local search works without it.", "Cloud Mail Archive");
                 return;
             }
 
@@ -1502,7 +1502,7 @@ public partial class MainWindow : Window
         }
 
         if (_model.Cloud.Available && _model.SelectedMessage is not null && !_model.IsDemo)
-            menu.Items.Add(Command("Archive to Hey Genda Cloud", "Upload", null, action: () => _ = _model.ArchiveToCloudAsync()));
+            menu.Items.Add(Command("Archive to Todelora Cloud", "Upload", null, action: () => _ = _model.ArchiveToCloudAsync()));
         menu.Items.Add(_model.ShowingHtml
             ? Command("Show plain text", "Notes", _model.ShowPlainCommand)
             : Command("Show HTML", "Mail", _model.ShowHtmlCommand));
@@ -1567,7 +1567,7 @@ public partial class MainWindow : Window
         if (sender is not FrameworkElement { Tag: AttachmentRow row })
             return;
         if (HeyGenda.Core.Mail.ReaderPolicy.IsRisky(row.FileName)
-            && Dialogs.Alert(this, $"“{row.FileName}” can run programs on this PC. Open it only if you trust the sender.\n\nOpen it anyway?", "Hey Genda", MessageBoxButton.OKCancel, MessageBoxImage.Warning) != MessageBoxResult.OK)
+            && Dialogs.Alert(this, $"“{row.FileName}” can run programs on this PC. Open it only if you trust the sender.\n\nOpen it anyway?", "Todelora", MessageBoxButton.OKCancel, MessageBoxImage.Warning) != MessageBoxResult.OK)
             return;
         try
         {
@@ -1582,14 +1582,14 @@ public partial class MainWindow : Window
             // a file that can run code is not opened.
             if (!HeyGenda.Persistence.MarkOfTheWeb.Apply(path) && HeyGenda.Core.Mail.ReaderPolicy.IsRisky(row.FileName))
             {
-                Dialogs.Alert(this, $"Could not open “{row.FileName}” safely. Save it and scan it before opening.", "Hey Genda");
+                Dialogs.Alert(this, $"Could not open “{row.FileName}” safely. Save it and scan it before opening.", "Todelora");
                 return;
             }
             Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
         }
         catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException or System.ComponentModel.Win32Exception or System.Net.Sockets.SocketException or MailKit.ProtocolException or MailKit.Security.AuthenticationException)
         {
-            Dialogs.Alert(this, $"Could not open “{row.FileName}”. {ex.Message}", "Hey Genda");
+            Dialogs.Alert(this, $"Could not open “{row.FileName}”. {ex.Message}", "Todelora");
         }
     }
 
@@ -1608,7 +1608,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException or System.Net.Sockets.SocketException or MailKit.ProtocolException or MailKit.Security.AuthenticationException)
         {
-            Dialogs.Alert(this, $"Could not save “{row.FileName}”. {ex.Message}", "Hey Genda");
+            Dialogs.Alert(this, $"Could not save “{row.FileName}”. {ex.Message}", "Todelora");
         }
     }
 

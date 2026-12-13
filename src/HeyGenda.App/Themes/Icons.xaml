@@ -1,7 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <!--
-    Hey Genda icon family. Each icon is SVG path data on a 24 x 24 viewBox, drawn by HeyGendaIcon as a 1.75px stroke
+    Todelora icon family. Each icon is SVG path data on a 24 x 24 viewBox, drawn by HeyGendaIcon as a 1.75px stroke
     with round caps and joins in the current text color. Optional parts:
       Icon.<Name>.Accent  filled with AccentWarmBrush (restrained brand yellow)
       Icon.<Name>.Fill    filled with the text color

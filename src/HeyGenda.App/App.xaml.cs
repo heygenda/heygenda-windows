@@ -56,7 +56,7 @@ public partial class App : Application
 
             // Caught here, the app goes on: counted as an unhandled error (with usage statistics on; no message or stack).
             Services?.Track(HeyGenda.Core.Telemetry.UsageEvent.Crashed("unhandled"));
-            MessageBox.Show(args.Exception.Message, "Hey Genda", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(args.Exception.Message, "Todelora", MessageBoxButton.OK, MessageBoxImage.Error);
             args.Handled = true;
             Shutdown();
         };
@@ -105,7 +105,7 @@ public partial class App : Application
         }
         catch (ConfigFormatException ex)
         {
-            MessageBox.Show(ex.Message, "Hey Genda", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(ex.Message, "Todelora", MessageBoxButton.OK, MessageBoxImage.Warning);
             Shutdown();
             return;
         }

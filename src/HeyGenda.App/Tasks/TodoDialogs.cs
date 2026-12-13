@@ -8,7 +8,7 @@ using HeyGenda.Core.Tasks;
 
 namespace HeyGenda.App.Tasks;
 
-/// <summary>Small dialogs for the To-do workspace, built with the same helpers as the rest of Hey Genda's dialogs.</summary>
+/// <summary>Small dialogs for the To-do workspace, built with the same helpers as the rest of Todelora's dialogs.</summary>
 public static class TodoDialogs
 {
     public static string? Prompt(Window owner, string title, string label, string initial)
@@ -183,7 +183,7 @@ public static class TodoDialogs
             DateOnly? end = null;
             if (until.Text.Trim().Length > 0 && (end = TodoFormat.ParseDate(until.Text, DateTime.Now)) is null)
             {
-                error.Text = "The end date is not a date Hey Genda understands.";
+                error.Text = "The end date is not a date Todelora understands.";
                 return;
             }
 
@@ -216,7 +216,7 @@ public static class TodoDialogs
         AutomationName(time, "Reminder time");
         panel.Children.Add(Dialogs.Labeled("Date (for example 12/24, tomorrow, fri)", date));
         panel.Children.Add(Dialogs.Labeled("Time (for example 09:00 or 2:30 PM)", time));
-        panel.Children.Add(Dialogs.Note("Reminders use this PC's time zone and follow daylight-saving changes. They are shown while Hey Genda is running."));
+        panel.Children.Add(Dialogs.Note("Reminders use this PC's time zone and follow daylight-saving changes. They are shown while Todelora is running."));
         var error = new TextBlock { TextWrapping = TextWrapping.Wrap };
         error.SetResourceReference(TextBlock.ForegroundProperty, "DangerBrush");
         panel.Children.Add(error);
@@ -227,7 +227,7 @@ public static class TodoDialogs
             var now = DateTime.Now;
             if (TodoFormat.ParseDate(date.Text, now) is not { } day || TodoFormat.ParseTime(time.Text, now) is not { } clock)
             {
-                error.Text = "Enter a date and a time Hey Genda understands.";
+                error.Text = "Enter a date and a time Todelora understands.";
                 return;
             }
 

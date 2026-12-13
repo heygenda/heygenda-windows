@@ -146,7 +146,7 @@ public sealed partial class TodoViewModel : ObservableObject
     public void RequestPrint() => PrintRequested?.Invoke();
     public void RequestSearchFocus() => SearchFocusRequested?.Invoke();
 
-    /// <summary>Hey Genda icon for the current view heading.</summary>
+    /// <summary>Todelora icon for the current view heading.</summary>
     public string ViewIcon =>
         IsSearching && IsTaskView ? "Search"
         : IsCalendarView ? "Calendar"
@@ -762,7 +762,7 @@ public sealed partial class TodoViewModel : ObservableObject
             await Run(() => _board.RescheduleAsync(id, date));
         else
         {
-            Error($"\"{text}\" is not a date Hey Genda understands. Try 12/24, 2026-12-24, tomorrow, or next fri.");
+            Error($"\"{text}\" is not a date Todelora understands. Try 12/24, 2026-12-24, tomorrow, or next fri.");
             RebuildDetail();
         }
     }
@@ -795,7 +795,7 @@ public sealed partial class TodoViewModel : ObservableObject
         DateOnly? date = null;
         if (text.Trim().Length > 0 && (date = TodoFormat.ParseDate(text, _board!.LocalNow)) is null)
         {
-            Error($"\"{text}\" is not a date Hey Genda understands.");
+            Error($"\"{text}\" is not a date Todelora understands.");
             RebuildDetail();
             return;
         }
@@ -1040,7 +1040,7 @@ public sealed partial class TodoViewModel : ObservableObject
         {
             if (_services.TaskFiles?.StageForOpen(handoff.Attachment, handoff.Source, handoff.FromCloud) is { } staged)
                 return staged;
-            Error("This drive can't mark the downloaded file as coming from the internet, so Hey Genda won't open it. Use Save as instead.");
+            Error("This drive can't mark the downloaded file as coming from the internet, so Todelora won't open it. Use Save as instead.");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -1055,7 +1055,7 @@ public sealed partial class TodoViewModel : ObservableObject
         {
             if (TaskFileStore.SaveCopy(handoff.Source, target, handoff.FromCloud))
                 Toast(handoff.Policy == AttachmentOpenPolicy.SaveOnly
-                    ? "Saved. Hey Genda doesn't open programs, scripts or unrecognised files itself; check the file before you open it."
+                    ? "Saved. Todelora doesn't open programs, scripts or unrecognised files itself; check the file before you open it."
                     : "Saved.");
             else
                 Error("Saved, but this drive can't mark the file as coming from the internet. Check it before you open it.");

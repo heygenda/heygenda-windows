@@ -15,7 +15,7 @@ public static class Diagnostics
         string SyncState, DateTimeOffset? LastSynced, int WaitingChanges);
 
     public static string Text(Facts f) => string.Join("\n",
-        $"Hey Genda for Windows {f.Version} ({f.Environment})",
+        $"Todelora for Windows {f.Version} ({f.Environment})",
         $"Windows: {f.Windows}",
         $"Signed in: {(f.SignedIn ? "yes" : "no")}",
         $"Cloud Sync: {(f.SyncEnabled ? "on" : "off")}, state {f.SyncState}" + (f.LastSynced is { } t ? $", last synced {t:yyyy-MM-ddTHH:mm:ssZ}" : ""),

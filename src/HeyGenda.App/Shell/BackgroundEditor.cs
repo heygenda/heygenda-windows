@@ -65,7 +65,7 @@ public sealed class BackgroundEditor
 
         _removeCustom = Dialogs.Button("Remove my picture", RemovePicture);
         panel.Children.Add(Dialogs.ButtonRow(Dialogs.Button("Choose picture…", ChoosePicture), _removeCustom));
-        panel.Children.Add(Dialogs.Note("PNG, JPEG, or WebP up to 25 MB. Hey Genda keeps its own copy in its data folder, so moving or deleting the original does not matter. Nothing is uploaded."));
+        panel.Children.Add(Dialogs.Note("PNG, JPEG, or WebP up to 25 MB. Todelora keeps its own copy in its data folder, so moving or deleting the original does not matter. Nothing is uploaded."));
 
         panel.Children.Add(Dialogs.Subtitle("Adjustments"));
 

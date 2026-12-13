@@ -592,7 +592,7 @@ public sealed partial class NotesViewModel : ObservableObject
         await ReloadLinksAsync();
     }
 
-    /// <summary>Links in notes: web and mail links open in the default app; alondra:// links open inside Hey Genda.</summary>
+    /// <summary>Links in notes: web and mail links open in the default app; alondra:// links open inside Todelora.</summary>
     public void OpenLink(string href)
     {
         if (href.StartsWith("alondra://task/", StringComparison.Ordinal))

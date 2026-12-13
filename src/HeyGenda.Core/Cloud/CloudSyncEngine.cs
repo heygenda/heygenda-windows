@@ -253,7 +253,7 @@ public sealed class CloudSyncEngine(TaskBoard board, ICloudSyncStore store, Clou
             Set(SyncState.ErrorPermanent, "You no longer have access to this space. Sync stopped; your tasks are kept on this PC.");
         }
         else if (e.Status is >= 500 or 429 or 408)
-            Set(SyncState.ErrorRetryable, "The cloud is busy. Hey Genda will retry.");
+            Set(SyncState.ErrorRetryable, "The cloud is busy. Todelora will retry.");
         else
             Set(SyncState.ErrorPermanent, e.Message);
         return Status;

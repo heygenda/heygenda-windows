@@ -11,7 +11,7 @@ using Microsoft.Web.WebView2.Wpf;
 namespace HeyGenda.App.Notes;
 
 /// <summary>
-/// Hosts the Hey Genda Notes editor (Assets\NotesEditor, built from heygenda-backend contract/notes-editor) in WebView2. The page is
+/// Hosts the Todelora Notes editor (Assets\NotesEditor, built from heygenda-backend contract/notes-editor) in WebView2. The page is
 /// served from the app folder under https://editor.alondra1.invalid and pictures from the local notes-assets folder
 /// under https://assets.alondra1.invalid; nothing is loaded from the internet and no navigation is allowed. Messages
 /// in both directions are JSON (see heygenda-backend contract/notes-editor/docs/HOST-BRIDGE.md).
@@ -71,7 +71,7 @@ public sealed class NoteEditorHost : ContentControl
             Available = false;
             Content = new TextBlock
             {
-                Text = environment is null ? "The note editor needs the Microsoft Edge WebView2 Runtime, which is missing on this PC." : "The note editor files are missing. Reinstall Hey Genda.",
+                Text = environment is null ? "The note editor needs the Microsoft Edge WebView2 Runtime, which is missing on this PC." : "The note editor files are missing. Reinstall Todelora.",
                 TextWrapping = TextWrapping.Wrap, Margin = new Thickness(24),
             };
             return;

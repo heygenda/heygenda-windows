@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- Light palette, taken from the Hey Genda bird: lavender-blue wings (#9397C4 to #D8D5EB), peach breast (#F9DCCE),
+  <!-- Light palette, taken from the Todelora bird: lavender-blue wings (#9397C4 to #D8D5EB), peach breast (#F9DCCE),
        soft off-white ground. Colors that carry text are deepened to keep at least 4.5:1 contrast. -->
   <SolidColorBrush x:Key="ChromeBrush" Color="#F6F4FA"/>        <!-- application base: lavender-tinted off-white -->
   <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>       <!-- popups, inputs, opaque surfaces -->

@@ -888,7 +888,7 @@
               </ItemsControl>
               <TextBlock Text="{Binding AttachmentsPlanNote}" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Margin="0,2,0,6"
                          Visibility="{Binding AttachmentsBlocked, Converter={StaticResource BoolVis}}"/>
-              <Button Style="{StaticResource ActionButton}" Click="AddFile_Click" AutomationProperties.Name="Attach a file" ToolTip="Files are copied into Hey Genda's data folder. You can also drop files here."
+              <Button Style="{StaticResource ActionButton}" Click="AddFile_Click" AutomationProperties.Name="Attach a file" ToolTip="Files are copied into Todelora's data folder. You can also drop files here."
                       Visibility="{Binding CanAddAttachments, Converter={StaticResource BoolVis}}">
                 <StackPanel Orientation="Horizontal"><ui:HeyGendaIcon Kind="Attachment" IconSize="15" Margin="0,0,6,0" Foreground="{DynamicResource BlueBrush}"/><TextBlock Text="Attach file"/></StackPanel>
               </Button>

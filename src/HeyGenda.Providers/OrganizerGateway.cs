@@ -21,7 +21,7 @@ public sealed class OrganizerGateway : IOrganizerGateway
         if (account.Kind == AccountKind.Manual)
             return Task.FromResult(new CapabilityStatus(false, account.Id, account.DisplayName, OrganizerCopy.ManualUnavailable));
         if (!FeatureEnabled(feature))
-            return Task.FromResult(new CapabilityStatus(false, account.Id, account.DisplayName, "Turn this feature on in Settings. Hey Genda asks for that permission only after you enable it."));
+            return Task.FromResult(new CapabilityStatus(false, account.Id, account.DisplayName, "Turn this feature on in Settings. Todelora asks for that permission only after you enable it."));
         var token = Token(account, secrets, feature);
         if (string.IsNullOrEmpty(token))
             return Task.FromResult(new CapabilityStatus(false, account.Id, account.DisplayName, "Sign in again and grant access for this feature."));
@@ -420,7 +420,7 @@ public sealed class OrganizerGateway : IOrganizerGateway
         if (status == HttpStatusCode.NotFound || body.Contains("itemNotFound", StringComparison.OrdinalIgnoreCase) || body.Contains("notSupported", StringComparison.OrdinalIgnoreCase))
             return OrganizerCopy.LicenseOrPlan;
         if (body.Contains("syncStateNotFound", StringComparison.OrdinalIgnoreCase) || (int)status == 410)
-            return "The saved change token is no longer valid. Hey Genda will read the folder again.";
+            return "The saved change token is no longer valid. Todelora will read the folder again.";
         return string.IsNullOrWhiteSpace(body) ? $"The service returned {(int)status}." : body.Length > 280 ? body[..280] : body;
     }
 

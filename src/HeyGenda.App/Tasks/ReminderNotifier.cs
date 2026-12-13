@@ -5,9 +5,9 @@ using HeyGenda.Core.Tasks;
 namespace HeyGenda.App.Tasks;
 
 /// <summary>
-/// Checks for due reminders every 15 seconds while Hey Genda runs. A due reminder is marked delivered before it is shown,
+/// Checks for due reminders every 15 seconds while Todelora runs. A due reminder is marked delivered before it is shown,
 /// so it is never shown twice. It appears in the window's reminder bar (with Snooze and Dismiss) and, when enabled,
-/// as a Windows notification from the notification-area icon. Hey Genda has no background service: reminders that
+/// as a Windows notification from the notification-area icon. Todelora has no background service: reminders that
 /// come due while it is closed are shown the next time it starts.
 /// </summary>
 public sealed class ReminderNotifier : IDisposable
@@ -69,7 +69,7 @@ public sealed class ReminderNotifier : IDisposable
             var text = due.Count == 1
                 ? first.Task.Title + (first.Task.DueDate is { } date ? " · due " + TodoFormat.Date(date, _model.Today) : "")
                 : $"{first.Task.Title} and {due.Count - 1} more";
-            _icon.ShowBalloonTip(10_000, "Hey Genda reminder", text, System.Windows.Forms.ToolTipIcon.None);
+            _icon.ShowBalloonTip(10_000, "Todelora reminder", text, System.Windows.Forms.ToolTipIcon.None);
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
         {
@@ -82,7 +82,7 @@ public sealed class ReminderNotifier : IDisposable
     {
         var icon = new System.Windows.Forms.NotifyIcon
         {
-            Text = "Hey Genda",
+            Text = "Todelora",
             Icon = LoadIcon(),
             Visible = true,
         };

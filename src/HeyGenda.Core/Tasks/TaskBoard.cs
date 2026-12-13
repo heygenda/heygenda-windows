@@ -683,7 +683,7 @@ public sealed class TaskBoard
     }
 
     /// <summary>
-    /// Applies changes that came from Hey Genda Cloud: stored with their server versions and the new cursor in one
+    /// Applies changes that came from Todelora Cloud: stored with their server versions and the new cursor in one
     /// transaction, not queued for upload, not undoable. The undo history is cleared, so an undo can never revert a
     /// newer change from another device.
     /// </summary>

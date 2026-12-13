@@ -41,7 +41,7 @@ public static class TodoDataActions
 
     public static async Task ImportJsonAsync(Window owner, TodoViewModel model)
     {
-        var dialog = new OpenFileDialog { Filter = "Hey Genda to-do export|*.json|All files|*.*", Title = "Import tasks" };
+        var dialog = new OpenFileDialog { Filter = "Todelora to-do export|*.json|All files|*.*", Title = "Import tasks" };
         if (dialog.ShowDialog(owner) != true)
             return;
         string json;
@@ -89,7 +89,7 @@ public static class TodoDataActions
         Directory.CreateDirectory(BackupFolder);
         var dialog = new SaveFileDialog
         {
-            Filter = "Hey Genda to-do backup|*.atodo|All files|*.*",
+            Filter = "Todelora to-do backup|*.atodo|All files|*.*",
             FileName = $"heygenda-tasks-{DateTime.Now:yyyyMMdd-HHmm}.atodo",
             InitialDirectory = BackupFolder,
         };
@@ -110,7 +110,7 @@ public static class TodoDataActions
     {
         var dialog = new OpenFileDialog
         {
-            Filter = "Hey Genda to-do backup|*.atodo;*.db|All files|*.*",
+            Filter = "Todelora to-do backup|*.atodo;*.db|All files|*.*",
             InitialDirectory = Directory.Exists(BackupFolder) ? BackupFolder : null,
             Title = "Restore tasks from a backup",
         };

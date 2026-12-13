@@ -1,11 +1,11 @@
-; Hey Genda setup. Compile with Inno Setup 6 (ISCC.exe).
+; Todelora setup. Compile with Inno Setup 6 (ISCC.exe).
 
 ; Two builds from one script (completion spec v1.1 §8.2): prod (default) and dev (ISCC /DDev). The dev setup has its own
 ; AppId, name, folder and output file, so it installs next to prod and never upgrades or removes it.
 #define MyAppVersion "1.3.0"
 #define MyAppExeName "HeyGenda.exe"
 #ifdef Dev
-  #define MyAppName "Hey Genda Dev"
+  #define MyAppName "Todelora Dev"
   #define MyAppId "{{3C7D9B52-0E61-4A1F-B8C4-6D2E9F1A7B30}"
   #define MyOutput "HeyGenda-dev-setup"
   #define MyLinkScheme "alondra1-dev"
@@ -13,8 +13,8 @@
   ; The app's data folder under Local AppData (HeyGenda.Core BuildEnvironment.DataFolder).
   #define MyDataFolder "alondra1-dev"
 #else
-  #define MyAppName "Hey Genda"
-  ; Keep this id: it is what lets a newer setup upgrade an existing Hey Genda installation in place.
+  #define MyAppName "Todelora"
+  ; Keep this id: it is what lets a newer setup upgrade an existing Todelora installation in place.
   #define MyAppId "{{8F4C2A91-6B1E-4D77-9C3A-1E5B7A0D4F22}"
   #define MyOutput "HeyGenda-setup"
   #define MyLinkScheme "heygenda"
@@ -31,7 +31,7 @@ AppPublisher={#MyAppName}
 VersionInfoVersion=1.3.0.0
 VersionInfoProductName={#MyAppName}
 VersionInfoProductVersion=1.3.0.0
-VersionInfoDescription=Hey Genda setup
+VersionInfoDescription=Todelora setup
 DefaultDirName={localappdata}\Programs\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableWelcomePage=no
@@ -43,7 +43,7 @@ SetupLogging=no
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
-; Hey Genda artwork: side panel on Welcome/Finish, bird in the page header. One file per DPI scale (100-250%); regenerate with branding\make-branding.ps1.
+; Todelora artwork: side panel on Welcome/Finish, bird in the page header. One file per DPI scale (100-250%); regenerate with branding\make-branding.ps1.
 WizardImageFile=branding\wizard-164.bmp,branding\wizard-205.bmp,branding\wizard-246.bmp,branding\wizard-287.bmp,branding\wizard-328.bmp,branding\wizard-369.bmp,branding\wizard-410.bmp
 WizardSmallImageFile=branding\small-55.bmp,branding\small-69.bmp,branding\small-82.bmp,branding\small-96.bmp,branding\small-110.bmp,branding\small-124.bmp,branding\small-138.bmp
 WizardImageAlphaFormat=none
@@ -73,6 +73,11 @@ Type: files; Name: "{autoprograms}\Alondra1.lnk"
 Type: files; Name: "{autoprograms}\Alondra1 Dev.lnk"
 Type: files; Name: "{autodesktop}\Alondra1.lnk"
 Type: files; Name: "{autodesktop}\Alondra1 Dev.lnk"
+; Todelora rename (AL1-SPEC-0028): the shortcuts of the Hey Genda name.
+Type: files; Name: "{autoprograms}\Hey Genda.lnk"
+Type: files; Name: "{autoprograms}\Hey Genda Dev.lnk"
+Type: files; Name: "{autodesktop}\Hey Genda.lnk"
+Type: files; Name: "{autodesktop}\Hey Genda Dev.lnk"
 
 [Files]
 Source: "{#MySource}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "*.pdb,*.xml"
@@ -90,20 +95,20 @@ Root: HKCU; Subkey: "Software\Classes\{#MyLinkScheme}\DefaultIcon"; ValueType: s
 Root: HKCU; Subkey: "Software\Classes\{#MyLinkScheme}\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "Launch Hey Genda"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Description: "Launch Todelora"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 ; Settings, Personal mail, tasks, and credentials live in {localappdata}\heygenda and are kept on uninstall.
 
 [Messages]
-WelcomeLabel1=Welcome to Hey Genda
-WelcomeLabel2=Hey Genda is your personal to-do app: tasks, lists and daily plans, local first. Mail and Notes are optional.%n%nThis will install [name/ver] on your computer. Your settings and data stay in their own folder and are kept across updates.
-FinishedHeadingLabel=Hey Genda is ready
+WelcomeLabel1=Welcome to Todelora
+WelcomeLabel2=Todelora is your personal to-do app: tasks, lists and daily plans, local first. Mail and Notes are optional.%n%nThis will install [name/ver] on your computer. Your settings and data stay in their own folder and are kept across updates.
+FinishedHeadingLabel=Todelora is ready
 FinishedLabelNoIcons=Setup has installed [name] on your computer.
 FinishedLabel=Setup has installed [name] on your computer. Open it from the Start menu or the shortcut.
 
 [Code]
-// Hey Genda palette (TColor is $00BBGGRR): text #2A2940, muted #5F5E7A, accent #55569E,
+// Todelora palette (TColor is $00BBGGRR): text #2A2940, muted #5F5E7A, accent #55569E,
 // chrome #F6F4FA, and #FBF9FE to match the top of the side image.
 const
   HeyGendaText   = $0040292A;
@@ -117,7 +122,7 @@ const
 //   /MODULES=mail | notes | mail,notes | todo      (empty or absent: To-do only; any other name stops setup, exit code 1)
 // The choice is handed to the app in {localappdata}\<data folder>\installer-features.json for this Windows user and
 // read once at its next start. The page and the option apply only to a profile that never chose: an update, repair or
-// reinstall over existing Hey Genda data keeps the choices made there (change them in Settings > Features).
+// reinstall over existing Todelora data keeps the choices made there (change them in Settings > Features).
 var
   FeaturesPage: TInputOptionWizardPage;
   ModulesMail, ModulesNotes: Boolean;
@@ -212,10 +217,10 @@ procedure InitializeWizard;
 begin
   FeaturesPage := CreateInputOptionPage(wpSelectDir, 'Choose your features',
     'To-do is always included. Add optional tools if you want them.',
-    'Hey Genda is ready for your tasks. Add optional tools if you want to use more of Hey Genda on this computer. You can change these anytime in Settings.',
+    'Todelora is ready for your tasks. Add optional tools if you want to use more of Todelora on this computer. You can change these anytime in Settings.',
     False, False);
   FeaturesPage.Add('To-do (always included): organize your tasks, lists and daily plans.');
-  FeaturesPage.Add('Mail: manage your email from Hey Genda.');
+  FeaturesPage.Add('Mail: manage your email from Todelora.');
   FeaturesPage.Add('Notes: create and organize standalone notes.');
   FeaturesPage.Values[0] := True;
   FeaturesPage.CheckListBox.ItemEnabled[0] := False;

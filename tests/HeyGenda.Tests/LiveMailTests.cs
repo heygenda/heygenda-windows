@@ -89,7 +89,7 @@ public class LiveMailTests(ITestOutputHelper output)
     {
         var gateway = new MailKitGateway();
         var account = Account(2, MailProtocol.Imap, AccountMode.Online);
-        var subject = $"Hey Genda folder test {Guid.NewGuid():N}";
+        var subject = $"Todelora folder test {Guid.NewGuid():N}";
         await gateway.ApplyAsync(account, Secret(2), new RemoteMailCommand
         {
             Kind = MailCommandKind.SaveDraft,
@@ -150,12 +150,12 @@ public class LiveMailTests(ITestOutputHelper output)
     public async Task Mail_sent_from_one_account_arrives_and_syncs_over_pop3_and_imap()
     {
         var gateway = new MailKitGateway();
-        var subject = $"Hey Genda live test {Guid.NewGuid():N}";
+        var subject = $"Todelora live test {Guid.NewGuid():N}";
         var sender = Account(1, MailProtocol.Imap, AccountMode.Online);
         var sent = await gateway.SendAsync(sender, Secret(1), new OutgoingMail
         {
             FromAddress = sender.Address,
-            FromName = "Hey Genda test",
+            FromName = "Todelora test",
             To = [Settings!["USER2"]],
             Subject = subject,
             TextBody = "Sent by HeyGenda.Tests.LiveMailTests. Safe to delete.",
@@ -188,7 +188,7 @@ public class LiveMailTests(ITestOutputHelper output)
                     if (match is not null)
                     {
                         // POP3 and IMAP show the sender the same way: display name, and the plain address.
-                        Assert.Equal("Hey Genda test", match.FromName);
+                        Assert.Equal("Todelora test", match.FromName);
                         Assert.Equal(Settings!["USER1"], match.FromAddress, ignoreCase: true);
                     }
                     if (!found)
