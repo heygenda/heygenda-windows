@@ -16,7 +16,7 @@ Requirements:
 
 ## What it does
 
-1. Closes Hey Genda.
+1. Closes Todelora.
 2. Copies `%LOCALAPPDATA%\heygenda` to `heygenda-backup-<time>` and keeps the last three copies.
 3. Uninstalls through the uninstall entry, wherever the app was installed, and checks that the files, the Start menu shortcut, and the Settings → Apps entry are gone. Then it deletes the data folder, unless `-KeepData` is given.
 4. Builds `artifacts/HeyGenda-setup.exe` with `installer/publish.ps1`.

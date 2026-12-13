@@ -26,10 +26,10 @@ dotnet run --project src/HeyGenda.App -- --demo
 | `design/` | `backgrounds/` (generator for the built-in background pictures), `compact-mail-reference.html` (the mail layout reference). |
 | `docs/` | Documentation, `images/` (logo and banner), `screenshots/`. |
 | `artifacts/` | Build output: `win-x64/` and `HeyGenda-setup.exe`. Ignored by git. |
-| `contract/` | Task JSON Schema and golden fixtures, mirrored in heygenda-backend; see [contract/README.md](../contract/README.md). |
+| `contract/` | Task JSON Schema and golden fixtures, mirrored in todelora/backend; see [contract/README.md](../contract/README.md). |
 | `scripts/` | `reinstall-local.ps1`, `check-reader.ps1`, `snapshot-matrix.ps1` ([runbook](runbooks/windows-reinstall-check.md)). |
 
-The cloud API, the OpenAPI contract, and the Docker Compose runtime are in [heygenda-backend](https://github.com/todelora/backend).
+The cloud API, the OpenAPI contract, and the Docker Compose runtime are in [todelora/backend](https://github.com/todelora/backend).
 
 ## HeyGenda.Core
 
@@ -37,7 +37,7 @@ Plain .NET with no I/O. Everything here can be unit-tested directly.
 
 | File | Contents |
 | --- | --- |
-| `Cloud/CloudApi.cs` | HTTPS client for the Hey Genda API: bearer auth, one token refresh at a time, `X-Request-ID`, typed `CloudApiException` codes. |
+| `Cloud/CloudApi.cs` | HTTPS client for the Todelora API: bearer auth, one token refresh at a time, `X-Request-ID`, typed `CloudApiException` codes. |
 | `Cloud/CloudAccount.cs` | Email-code sign-in, spaces, entitlements, plans, devices, log out. |
 | `Cloud/CloudContracts.cs` | `CloudKinds`, `SyncState`, `SyncStatus`, `SyncIssue` (with the note conflict copy), `ICloudSyncStore`. |
 | `Cloud/CloudSyncEngine.cs` | Cloud Sync: enable and merge, outbox push in batches, pull, bootstrap, conflicts (`KeepBothAsync`), note pictures. |
@@ -134,7 +134,7 @@ Plain .NET with no I/O. Everything here can be unit-tested directly.
 | `Themes/Light.xaml`, `Dark.xaml` | Color tokens. Both files must define the same keys. |
 | `Themes/Controls.xaml` | Size, radius, and font tokens and every control style. |
 | `Themes/Icons.xaml` | Icon path data (24 × 24). |
-| `Assets/` | `heygenda.ico`, `logo-64.png` and `logo-128.png` (D-027 symbol, copied from heygenda-strategy `04-design/brand/generated`), `Backgrounds/*.jpg`, `NotesEditor/` (the editor bundle, built in heygenda-backend `contract/notes-editor`; do not edit here). |
+| `Assets/` | `heygenda.ico`, `logo-64.png` and `logo-128.png` (D-027 symbol, copied from todelora/strategy `04-design/brand/generated`), `Backgrounds/*.jpg`, `NotesEditor/` (the editor bundle, built in todelora/backend `contract/notes-editor`; do not edit here). |
 
 ## Common changes
 

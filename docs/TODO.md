@@ -62,9 +62,9 @@ Reminders are stored as local wall-clock times and converted with the PC's curre
 - A time in the spring-forward gap (02:30 on the change day) fires at the first valid minute (03:00).
 - A time that happens twice in the fall-back hour fires once, at its first occurrence.
 
-`ReminderNotifier` checks every 15 seconds while Hey Genda runs. A due reminder is marked delivered **before** it is shown, so it is never shown twice. It appears in a reminder bar under the workspace tabs (visible in every workspace) with **Open**, **Snooze**, and **Dismiss**, and, unless turned off in the To-do **⋯** menu, as a Windows notification from the notification-area icon.
+`ReminderNotifier` checks every 15 seconds while Todelora runs. A due reminder is marked delivered **before** it is shown, so it is never shown twice. It appears in a reminder bar under the workspace tabs (visible in every workspace) with **Open**, **Snooze**, and **Dismiss**, and, unless turned off in the To-do **⋯** menu, as a Windows notification from the notification-area icon.
 
-**Limitations:** Hey Genda has no background service or scheduled task, so reminders are not delivered while it is closed. A reminder that came due while it was closed is shown the next time Hey Genda starts. Snooze and Dismiss are in the reminder bar; the Windows notification has no buttons (clicking it opens the task).
+**Limitations:** Todelora has no background service or scheduled task, so reminders are not delivered while it is closed. A reminder that came due while it was closed is shown the next time Todelora starts. Snooze and Dismiss are in the reminder bar; the Windows notification has no buttons (clicking it opens the task).
 
 ## Import, export, backup
 
@@ -117,7 +117,7 @@ Statuses: **Already supported**, **Implemented**, **Partially implemented**, **N
 | Subtasks with own completion | Implemented | "Steps"; progress bar; a step can be turned into a task. |
 | Importance (star) | Implemented | |
 | Due dates | Implemented | Typed dates accept culture formats, ISO, and words (tomorrow, fri, next week). |
-| Reminders | Implemented | Delivered while Hey Genda runs; see Limitations. |
+| Reminders | Implemented | Delivered while Todelora runs; see Limitations. |
 | Recurrence: daily, weekly, monthly, yearly, custom | Implemented | Custom: every N days/weeks/months/years, chosen weekdays, end date. |
 | Attach local files | Implemented | Copied into the data folder; drag files onto the details pane. |
 | Move between lists | Implemented | Details pane, context menu, bulk bar, or drag onto a sidebar list. |
@@ -163,7 +163,7 @@ Statuses: **Already supported**, **Implemented**, **Partially implemented**, **N
 | Recurring reminders | Implemented | Reminders move with each occurrence, keeping their wall-clock time. |
 | Time zone and DST | Implemented | Covered by tests in Eastern Time across both 2026–2027 changes. |
 | No duplicate reminders | Implemented | Marked delivered before display. |
-| Reminders while Hey Genda is closed | Not implemented | No background service; see Limitations. |
+| Reminders while Todelora is closed | Not implemented | No background service; see Limitations. |
 
 ### Local data
 
@@ -187,7 +187,7 @@ The local engine itself has no network code, accounts, sharing or telemetry. Opt
 
 ## Limitations
 
-- Reminders are delivered only while Hey Genda is running (see above).
+- Reminders are delivered only while Todelora is running (see above).
 - Natural-language parsing understands English words; numeric dates follow the Windows date format (day-first or month-first).
 - Steps are reordered with buttons, not by dragging.
 - The task calendar is in To-do; tasks do not appear in the Calendar workspace next to account events.

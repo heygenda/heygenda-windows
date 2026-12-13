@@ -2,20 +2,20 @@
 
 <img src="images/heygenda-logo-64.png" alt="" width="48" align="right">
 
-These are the rules for changing Hey Genda. They protect the users' data and privacy and keep the app consistent. If a change needs to break one of them, say so in the pull request and explain why.
+These are the rules for changing Todelora. They protect the users' data and privacy and keep the app consistent. If a change needs to break one of them, say so in the pull request and explain why.
 
 ## Product principles
 
 1. **Local-first.** The app must open, show local mail and tasks, and accept edits with no network connection. Online features fail gracefully: they show a status such as "Offline" and never block the window.
-2. **No Hey Genda service unless the user opts in.** Do not add telemetry, analytics, crash upload, update checks, ads, or remote configuration beyond the opt-in usage statistics (off by default, counts only, analytics spec §6). Network calls go only to the accounts the user added, using the endpoints shown in their settings. The one exception is the optional Hey Genda cloud ([ADR 0001](https://github.com/todelora/backend/blob/main/docs/decisions/0001-opt-in-cloud.md)): it is contacted only after the user explicitly connects it (signing in, or turning on usage statistics), never in demo mode, and the app must stay fully usable without it. Remote images in a message are fetched from the sender's servers only after the user chooses to load them (per message, per trusted sender, or Settings → Mail → Always load); the default is to block them.
-3. **The user's data stays theirs.** Everything Hey Genda writes is in `%LOCALAPPDATA%\heygenda`, in documented formats (SQLite, JSON, CSV, iCalendar). Exports never contain secrets.
+2. **No Todelora service unless the user opts in.** Do not add telemetry, analytics, crash upload, update checks, ads, or remote configuration beyond the opt-in usage statistics (off by default, counts only, analytics spec §6). Network calls go only to the accounts the user added, using the endpoints shown in their settings. The one exception is the optional Todelora cloud ([ADR 0001](https://github.com/todelora/backend/blob/main/docs/decisions/0001-opt-in-cloud.md)): it is contacted only after the user explicitly connects it (signing in, or turning on usage statistics), never in demo mode, and the app must stay fully usable without it. Remote images in a message are fetched from the sender's servers only after the user chooses to load them (per message, per trusted sender, or Settings → Mail → Always load); the default is to block them.
+3. **The user's data stays theirs.** Everything Todelora writes is in `%LOCALAPPDATA%\heygenda`, in documented formats (SQLite, JSON, CSV, iCalendar). Exports never contain secrets.
 4. **Never lose data silently.** Before replacing data, validate the input, make a safety copy where it matters, and ask for confirmation. Prefer undo over a confirmation dialog for everyday actions.
 5. **Be honest in the UI.** Say what happened in plain words, such as "Nothing was changed" or "Sent, but the server did not confirm". Sample data is always labeled.
 6. **Respect the user's machine.** No administrator rights, no background services, no startup entries, no changes outside the user's own folders.
 
 ## Naming and branding
 
-- The product name is **Hey Genda**: "Hey Genda" (two words, capital H and G) in text and UI, `HeyGenda` in code, `heygenda` in file names, folders, and identifiers (`%LOCALAPPDATA%\heygenda`, `alondra1-todo`, `@heygenda.local`). Namespaces and projects are `Hey Genda.*`.
+- The product name is **Todelora** (one word, capital T) in text and UI (D-039, AL1-SPEC-0028). Code and identifiers keep the earlier names: `HeyGenda` in code, `heygenda` in file names, folders, and identifiers (`%LOCALAPPDATA%\heygenda`, `alondra1-todo`, `@heygenda.local`); namespaces and projects are `HeyGenda.*` (strategy `11-planning/rebranding/TODELORA_NAMING_MAP.md`).
 - Use the logo files in `docs/images` and `src/HeyGenda.App/Assets`. Do not redraw, recolor, or stretch the bird.
 - Brand colors come from the logo: lavender `#6C6DB0` for actions, wing lavender for accents, peach `#F1C2AA` for warm details. Use them through theme tokens, never as literal colors (see below).
 

@@ -2,7 +2,7 @@
 
 <img src="images/heygenda-logo-64.png" alt="" width="48" align="right">
 
-This describes the Hey Genda interface: the two-row shell, design tokens, the Hey Genda icon family, backgrounds, and what is still open.
+This describes the Todelora interface: the two-row shell, design tokens, the Todelora icon family, backgrounds, and what is still open.
 
 | Light | Dark |
 | --- | --- |
@@ -18,7 +18,7 @@ Screenshots are produced by the app itself: `HeyGenda.exe --demo --snapshot=<fil
 
 | Row | Height | Contents |
 | --- | --- | --- |
-| Application header | 56 px | “Hey Genda” text wordmark (no bird, D-029) · workspace tabs: Mail, Calendar, To-do, Notes, Contacts, Chat (Soon) · contextual search · Settings · window buttons |
+| Application header | 56 px | “Todelora” text wordmark (no bird, D-029) · workspace tabs: Mail, Calendar, To-do, Notes, Contacts, Chat (Soon) · contextual search · Settings · window buttons |
 | Module toolbar | 48 px | Mail: Sync button with connection status, folder tabs, New / Reply / Reply all / Forward / Archive / Delete / Mark read or unread, View settings, More. Calendar: Sync button, account selector, month navigation. To-do: sort, filter, important, undo, More. Notes: note selector, New note. Contacts: count. Chat: “Coming later”. |
 
 The old module-navigation row, the “Mail” title, and the account/status text row are gone. Connection status (Up to date, Syncing…, Offline, Sync failed, Sample data, No accounts) is a colored dot with a label inside the Sync button at the start of the toolbar (Mail, Calendar, Notes, Contacts); pressing it syncs every account (F5), and the full text (per account, or the sync summary) is its tooltip and accessible name. Mail chooses its account and grouping (By account, the default, or Together) in View settings, together with folder and reading-pane position and density; Calendar, Notes, and Contacts keep the account selector after the Sync button. Due task reminders float over the content as cards instead of occupying a row.
@@ -123,9 +123,9 @@ Spacing follows 4 / 8 / 12 / 16 / 20 / 24 (panel padding 16, field gap 8, sectio
 | AccentWarmBrush | #F1C2AA | #F4CDB9 | warm accent: icon details, calendar event marks (peach breast) |
 | Danger / Success / Star | | | errors and overdue / completion / importance (unchanged; they carry meaning, not branding) |
 
-The palette comes from the Hey Genda bird logo: wings #9397C4 to #D8D5EB, breast #F9DCCE, ground #FCF6F7. The logo's own lavender is too light for white button text (about 2.5:1), so brand fills use a deeper #6C6DB0 (4.7:1 with white), and accent text uses #55569E in the light theme (5.4:1 on the selected color).
+The palette comes from the Todelora bird logo: wings #9397C4 to #D8D5EB, breast #F9DCCE, ground #FCF6F7. The logo's own lavender is too light for white button text (about 2.5:1), so brand fills use a deeper #6C6DB0 (4.7:1 with white), and accent text uses #55569E in the light theme (5.4:1 on the selected color).
 
-**Wordmark (D-029, AL1-SPEC-0026).** Compact chrome (the header) shows only the text wordmark `Controls/Wordmark.cs`: “Hey” in `TextBrush`, “Genda” in `BlueBrush` (design token `link`: #55569E light, #BEBFF2 dark, at least 4.5:1 on the chrome and surfaces, checked by `UiDesignTests`), semibold, accessible name “Hey Genda”. The bird (D-027 assets, never redrawn) is the app icon and appears beside the wordmark only on the welcome and About pages (`Dialogs.BrandMark`). `UiDesignTests` checks WCAG contrast for text, muted text, accents, and button text in both themes.
+**Wordmark (D-029, D-040, AL1-SPEC-0026).** Compact chrome (the header) shows only the text wordmark `Controls/Wordmark.cs`: “Tode” in `TextBrush`, “lora” in `BlueBrush` (design token `link`: #55569E light, #BEBFF2 dark, at least 4.5:1 on the chrome and surfaces, checked by `UiDesignTests`), semibold, accessible name “Todelora”. The bird (D-027 assets, never redrawn) is the app icon and appears beside the wordmark only on the welcome and About pages (`Dialogs.BrandMark`). `UiDesignTests` checks WCAG contrast for text, muted text, accents, and button text in both themes.
 
 ### Message list and toolbar details
 
@@ -138,7 +138,7 @@ The palette comes from the Hey Genda bird logo: wings #9397C4 to #D8D5EB, breast
 
 Restyled controls: buttons (quiet, icon, primary, navigation, mode), text boxes, search, selectors (rounded box, chevron, rounded drop-down), context menus and submenus, tooltips, check boxes, list rows, and slim scroll bars. Custom colors from Settings → Edit light/dark colors still override any token.
 
-## Hey Genda icon family
+## Todelora icon family
 
 `Themes/Icons.xaml` holds 62 icons as SVG path data on a 24 × 24 viewBox. `Controls/HeyGendaIcon.cs` draws them at 16, 20, or 24 px with a 1.75 px round-capped stroke in the current text color, so hover, selected, disabled, and theme changes apply automatically. Some icons add a small yellow accent (Calendar, Notes, Sun, Image). Icons are decorative; the containing button carries the accessible name and tooltip.
 
@@ -150,7 +150,7 @@ Restyled controls: buttons (quiet, icon, primary, navigation, mode), text boxes,
 | Tasks | Reminder, Recurrence, Check, Priority, PriorityFilled, Sun, Clock, Alert, Chart, List, Home, Unscheduled, Group |
 | Navigation | Back, Next, ChevronDown, ChevronUp, ChevronRight |
 
-Remaining font glyphs: the minimize, maximize, and close window buttons deliberately keep the native Windows glyphs. Move and Flag exist in the family but are not in the toolbar because Hey Genda has no move-to-folder or flag action yet. `UiDesignTests` checks every path parses and stays inside the 24 × 24 box, and that every icon name used in the app exists.
+Remaining font glyphs: the minimize, maximize, and close window buttons deliberately keep the native Windows glyphs. Move and Flag exist in the family but are not in the toolbar because Todelora has no move-to-folder or flag action yet. `UiDesignTests` checks every path parses and stays inside the 24 × 24 box, and that every icon name used in the app exists.
 
 ## Backgrounds
 
@@ -165,13 +165,13 @@ Changes preview live on the main window; Save settings keeps them, closing Setti
 
 The picture sits behind the whole window and shows through the gaps and faintly behind the main panels (88% opaque, so even muted text keeps 4.5:1 contrast over a white or black area; `LegibilityTests`) and the header (a 45% scrim of the base color behind the labels). Its brightness adapts to the theme: in dark mode a light picture is darkened toward a 36% average, in light mode a dark picture is lifted toward 72%, so text over it stays readable while the picture keeps its detail. Popups, menus, inputs, and message bodies stay opaque.
 
-The built-in pictures are original artwork drawn for Hey Genda by `design/backgrounds/generate.ps1` (no third-party content) and bundled in the app (about 380 KB in total). Nothing is downloaded at runtime.
+The built-in pictures are original artwork drawn for Todelora by `design/backgrounds/generate.ps1` (no third-party content) and bundled in the app (about 380 KB in total). Nothing is downloaded at runtime.
 
 ## Acceptance checklist
 
 | Criterion | Status |
 | --- | --- |
-| Logo and “Hey Genda” replace the Mail icon and title | Done |
+| Logo and “Todelora” replace the Mail icon and title | Done |
 | One header row: branding, module navigation, search, Settings | Done (checked by `UiDesignTests`) |
 | Module navigation moved into the header; old row removed | Done |
 | Second row: Mail account, folders, and actions | Done |
@@ -179,7 +179,7 @@ The built-in pictures are original artwork drawn for Hey Genda by `design/backgr
 | Header ≈ 56–60 px, toolbar ≈ 48–52 px | Done: 56 and 48, measured in the running app |
 | Narrow windows: icons and overflow, no extra row | Done (checked at 560 px) |
 | Consistent radius tokens on buttons, selectors, panels, inputs, menus | Done; dialogs use the standard Windows frame (see below) |
-| Custom Hey Genda icons replace generic primary icons | Done; window buttons keep native glyphs |
+| Custom Todelora icons replace generic primary icons | Done; window buttons keep native glyphs |
 | Built-in local backgrounds | Done |
 | Custom background: choose, preview, keep, remove, reset | Done |
 | Background settings persist and work offline | Done |
