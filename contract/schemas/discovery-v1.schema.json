@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://heygenda.com/schemas/discovery-v1.schema.json",
-  "title": "Hey Genda cloud discovery manifest v1",
+  "title": "Todelora cloud discovery manifest v1",
   "description": "Signed list of API endpoints for one environment. The signature (manifest.json.sig) covers the exact bytes. Structural rules only; the verification rules in discovery/README.md (signature, environment, validity, version, host allowlist) are normative.",
   "type": "object",
   "required": ["schema", "environment", "version", "issued_at", "expires_at", "endpoints"],
