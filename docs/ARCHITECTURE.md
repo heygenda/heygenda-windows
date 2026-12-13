@@ -2,13 +2,13 @@
 
 <img src="images/heygenda-logo-64.png" alt="" width="48" align="right">
 
-Hey Genda is a Windows desktop app (WPF, .NET 10) for mail, calendar, tasks, notes, and contacts. It is **local-first**:
+Todelora is a Windows desktop app (WPF, .NET 10) for mail, calendar, tasks, notes, and contacts. It is **local-first**:
 
 - Settings, the local mail copy, local tasks, and credentials live in one folder in the user's profile.
 - Nothing is sent anywhere except to the mail and organizer accounts the user adds.
-- Usage statistics are off by default; turned on (Settings → Data), the app sends counts only (registry values, never content, messages or stacks) to the Hey Genda cloud. Otherwise it contacts the cloud only after the user signs in (Settings → Cloud).
+- Usage statistics are off by default; turned on (Settings → Data), the app sends counts only (registry values, never content, messages or stacks) to the Todelora cloud. Otherwise it contacts the cloud only after the user signs in (Settings → Cloud).
 
-An **optional cloud** lives in a separate repository ([ADR 0001](https://github.com/todelora/backend/blob/main/docs/decisions/0001-opt-in-cloud.md), [backend spec](https://github.com/todelora/backend/blob/main/docs/BACKEND_SPEC.md)): a Go API with PostgreSQL in [heygenda-backend](https://github.com/todelora/backend), sharing the task contract mirrored in [`contract/`](../contract) and the notes document format and editor. The Windows app uses it for sign-in, plans, Cloud Sync of tasks and notes, and the Mail Archive ([CLOUD.md](CLOUD.md)). See [Cloud backend](#cloud-backend).
+An **optional cloud** lives in a separate repository ([ADR 0001](https://github.com/todelora/backend/blob/main/docs/decisions/0001-opt-in-cloud.md), [backend spec](https://github.com/todelora/backend/blob/main/docs/BACKEND_SPEC.md)): a Go API with PostgreSQL in [todelora/backend](https://github.com/todelora/backend), sharing the task contract mirrored in [`contract/`](../contract) and the notes document format and editor. The Windows app uses it for sign-in, plans, Cloud Sync of tasks and notes, and the Mail Archive ([CLOUD.md](CLOUD.md)). See [Cloud backend](#cloud-backend).
 
 [FEATURE-MAP.md](FEATURE-MAP.md) lists every feature with the code that implements it.
 
@@ -22,10 +22,10 @@ This page explains how the code is organized and how data moves through it. [COD
 | `installer/` | Inno Setup script, publish script, and branded wizard artwork. |
 | `design/` | Background generator and the mail layout reference. |
 | `scripts/` | Local checks: reinstall check, reader check, snapshot matrix. |
-| `contract/` | The task JSON Schema and golden fixtures written by the Windows serializer, mirrored in heygenda-backend ([contract/README.md](../contract/README.md)). |
+| `contract/` | The task JSON Schema and golden fixtures written by the Windows serializer, mirrored in todelora/backend ([contract/README.md](../contract/README.md)). |
 | `docs/` | Documentation, images, screenshots, and the Windows runbook (`runbooks/`). |
 
-The rest of Hey Genda lives in sibling repositories: [heygenda-backend](https://github.com/todelora/backend) (Go API, OpenAPI contract, Compose runtime, decisions, backend runbooks), [heygenda-android](https://github.com/todelora/android), [heygenda-ios](https://github.com/todelora/heygenda-ios), [heygenda-macos](https://github.com/todelora/heygenda-macos), and [heygenda-www](https://github.com/todelora/www).
+The rest of Todelora lives in sibling repositories: [todelora/backend](https://github.com/todelora/backend) (Go API, OpenAPI contract, Compose runtime, decisions, backend runbooks), [todelora/android](https://github.com/todelora/android), [heygenda-ios](https://github.com/todelora/heygenda-ios), [heygenda-macos](https://github.com/todelora/heygenda-macos), and [todelora/www](https://github.com/todelora/www).
 
 ## Projects
 
@@ -113,7 +113,7 @@ Switching modes goes through `ModeTransition.Evaluate`, which refuses to drop qu
 **Sending** goes through `SmtpStateMachine`:
 - A failure before the server accepted the message is retried automatically, with backoff.
 - A connection lost after the message was handed over is **Uncertain**. It is kept in the outbox and never resent automatically, because that could send the same mail twice.
-- `SentCopyPolicy` decides whether Hey Genda appends a copy to Sent or the provider already does.
+- `SentCopyPolicy` decides whether Todelora appends a copy to Sent or the provider already does.
 - `MessageIdentity` gives every message a stable `Message-ID` (`…@heygenda.local`) so a retry can be recognized.
 
 Local actions (read or unread, archive, delete, move) are applied locally first. For Personal accounts they are queued as `QueuedOperation`s and replayed against the server. `ConflictPolicy` resolves an item changed on both sides:
@@ -140,7 +140,7 @@ Rich-text notes are local, stored in `todo.db`, and work without any account ([N
 | Domain (`HeyGenda.Core/Notes`) | `NotesBoard` (the single writer of notes and folders), `NotesModels`, `NoteAssets` (pictures by SHA-256), `NoteMerge` (conflict compare and combine, meeting template) |
 | Persistence | `SqliteTaskStore.Notes.cs` (`notes`, `note_folders`, `note_assets`, FTS5 `notes_fts`) |
 | Presentation (`HeyGenda.App/Notes`) | `NotesView`, `NotesViewModel`, `NoteEditorHost` (WebView2), `NoteConflictDialog` |
-| Editor | The shared web editor (Tiptap/ProseMirror) built in heygenda-backend `contract/notes-editor` and copied into `Assets/NotesEditor`. Windows and Android run the same bundle, so documents round-trip exactly. |
+| Editor | The shared web editor (Tiptap/ProseMirror) built in todelora/backend `contract/notes-editor` and copied into `Assets/NotesEditor`. Windows and Android run the same bundle, so documents round-trip exactly. |
 
 ## Local To-do
 
@@ -177,7 +177,7 @@ If the write fails, memory stays as it was. The inverse goes onto a 50-step undo
 
 ## Data folder
 
-Everything Hey Genda stores is under `%LOCALAPPDATA%\heygenda`:
+Everything Todelora stores is under `%LOCALAPPDATA%\heygenda`:
 
 | Path | Contents |
 | --- | --- |
@@ -192,12 +192,12 @@ Everything Hey Genda stores is under `%LOCALAPPDATA%\heygenda`:
 | `backgrounds\` | The user's own background picture, re-encoded. |
 | `logs\crash.txt`, `perf.txt` | Last unhandled error and `--perf` timing output. |
 
-The installer puts the program in `%LOCALAPPDATA%\Programs\Hey Genda`. It never touches the data folder, so updating or uninstalling keeps all data.
+The installer puts the program in `%LOCALAPPDATA%\Programs\Todelora`. It never touches the data folder, so updating or uninstalling keeps all data.
 
 ## Security model
 
 - **Secrets:** stored only in `secrets\`, encrypted with DPAPI (`CurrentUser` scope plus an app-specific entropy). They are never written to `config.json` or included in an export.
-- **OAuth:** public clients only. Hey Genda never stores a client secret. The user enters their own client ids ([OAUTH-SETUP.md](OAUTH-SETUP.md)).
+- **OAuth:** public clients only. Todelora never stores a client secret. The user enters their own client ids ([OAUTH-SETUP.md](OAUTH-SETUP.md)).
 - **Transport:** implicit TLS or required STARTTLS by default, verified with the operating system's certificate check. Unencrypted connections need explicit, repeated confirmation (`ConnectionPolicy`).
 - **Mail content:** `HeyGenda.Mail.MimeBody` picks the HTML and text bodies from the MIME tree, embeds `cid:` pictures as `data:` URIs (so they show offline), and lists attachments. `Core/Html/MailHtml` cleans the HTML with an allow-list sanitizer (HtmlSanitizer on AngleSharp) and wraps it in a document with a strict Content Security Policy; `App/Controls/MailBodyView` shows it in an isolated WebView2 with scripts off. Remote images load only by the user's choice (`ReaderPolicy`), never through a proxy. Bodies and attachment bytes are never logged.
 - **Files:** stored attachment paths are relative and checked to stay inside their folder before they are opened. Imported data is validated before anything is written.

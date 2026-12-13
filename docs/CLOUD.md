@@ -1,6 +1,6 @@
-# Hey Genda cloud on Windows (optional)
+# Todelora cloud on Windows (optional)
 
-Hey Genda works fully without an account. Signing in to an Hey Genda account adds, on paid plans:
+Todelora works fully without an account. Signing in to a Todelora account adds, on paid plans:
 
 - **Cloud Sync:** tasks, lists, list groups, notes, note folders and note pictures, shared with the Android app and other PCs.
 - **Mail Archive:** cloud copies of messages you choose, with search.
@@ -44,7 +44,7 @@ Everything is in **Settings → Cloud**. When Cloud Sync is on, a status button 
   - Mail, contacts and per-device reminder delivery state.
   - Calendar events: the Windows Calendar shows the mail accounts' calendars, so the cloud events written by the Android app are not shown on Windows yet.
   - Data from the mail providers (account tasks, provider notes, contacts).
-- **Payments.** Payment is a placeholder: the price list comes from the backend catalog, and upgrades will open from the account page. See heygenda-backend `docs/BILLING_SPEC.md`.
+- **Payments.** Payment is a placeholder: the price list comes from the backend catalog, and upgrades will open from the account page. See todelora/backend `docs/BILLING_SPEC.md`.
 
 ## Configuration
 
@@ -52,7 +52,7 @@ Everything is in **Settings → Cloud**. When Cloud Sync is on, a status button 
 
 ## Discovery and failover
 
-With the default address the app learns its endpoints from the signed discovery manifest of its environment (heygenda-infra `discovery/README.md`; `Core/Cloud/Discovery`):
+With the default address the app learns its endpoints from the signed discovery manifest of its environment (todelora/infra `discovery/README.md`; `Core/Cloud/Discovery`):
 
 - **Verification:** Ed25519 over the exact bytes with a key the build trusts for its environment (`BuildEnvironment.TrustedKeys`), then environment, validity, monotonic version (no rollback) and the host allowlist. `DiscoveryTests` runs the 32 shared fixture cases in `contract/fixtures/discovery-v1`.
 - **Sources:** primary (`config.<env>`), mirror (`config2.<env>`), the last verified manifest (`discovery-cache.json` in the data folder, verified again on every use), then the bundled list until `BuildEnvironment.BootstrapValidUntil`. No redirects; conditional GET. Nothing is fetched until the cloud is in use.
@@ -61,7 +61,7 @@ With the default address the app learns its endpoints from the signed discovery 
 
 ## Dev and prod builds
 
-`dotnet build -p:HeyGendaEnvironment=dev` (or `./installer/publish.ps1 -Environment dev`) builds **Hey Genda Dev**: data in `%LOCALAPPDATA%\heygenda-dev`, its own DPAPI entropy, dev endpoints and discovery keys, a DEV badge, and a setup with its own AppId that installs next to prod. `scripts/check-environment.ps1` fails a build that contains the other environment's endpoints (run by CI and the release workflow).
+`dotnet build -p:HeyGendaEnvironment=dev` (or `./installer/publish.ps1 -Environment dev`) builds **Todelora Dev**: data in `%LOCALAPPDATA%\heygenda-dev`, its own DPAPI entropy, dev endpoints and discovery keys, a DEV badge, and a setup with its own AppId that installs next to prod. `scripts/check-environment.ps1` fails a build that contains the other environment's endpoints (run by CI and the release workflow).
 
 ## Tests
 
@@ -69,7 +69,7 @@ With the default address the app learns its endpoints from the signed discovery 
 - `tests/HeyGenda.Tests/CloudLiveTests.cs` is opt-in and drives a PC data folder step by step against a running backend devserver:
 
 ```sh
-# heygenda-backend:  go run ./cmd/devserver -addr 127.0.0.1:8080 -dir .dev -grant-paid
+# todelora/backend:  go run ./cmd/devserver -addr 127.0.0.1:8080 -dir .dev -grant-paid
 export HEYGENDA_CLOUD_URL=http://127.0.0.1:8080 HEYGENDA_DEVCODES=<backend>/.dev/codes.json HEYGENDA_E2E_HOME=<folder>
 HEYGENDA_E2E_ACTIONS="signin:me@example.com;add:Pay rent;enable;sync;expect:Pay rent" dotnet test --filter CloudLiveTests
 # then open the same data in the app:  HeyGenda.exe --home=<folder>

@@ -1,6 +1,6 @@
 # Notes on Windows
 
-Local-first rich-text notes (Notes spec). The editor is the shared [notes editor](https://github.com/todelora/backend/tree/main/contract/notes-editor) (heygenda-backend `contract/notes-editor`) bundle, hosted in WebView2. The Android app hosts the same bundle, so documents are identical on both.
+Local-first rich-text notes (Notes spec). The editor is the shared [notes editor](https://github.com/todelora/backend/tree/main/contract/notes-editor) (todelora/backend `contract/notes-editor`) bundle, hosted in WebView2. The Android app hosts the same bundle, so documents are identical on both.
 
 ## Where things are
 
@@ -11,7 +11,7 @@ Local-first rich-text notes (Notes spec). The editor is the shared [notes editor
 | Storage in todo.db (schema 4) | `src/HeyGenda.Persistence/SqliteTaskStore.Notes.cs`. Tables `notes`, `note_folders`, `note_assets` and the FTS5 index `notes_fts`. |
 | Cloud Sync | `src/HeyGenda.Core/Cloud/CloudSyncEngine.cs`. Kinds `note_folder` and `note`; pictures are uploaded before their note and downloaded after a pull. |
 | UI | `src/HeyGenda.App/Notes/`: `NotesView.xaml`, `NotesViewModel.cs`, `NoteEditorHost.cs` (WebView2 bridge), `NotesSamples.cs` (demo notes) |
-| Editor bundle | `src/HeyGenda.App/Assets/NotesEditor/` (copied from heygenda-backend `contract/notes-editor` by `npm run build`; do not edit here) |
+| Editor bundle | `src/HeyGenda.App/Assets/NotesEditor/` (copied from todelora/backend `contract/notes-editor` by `npm run build`; do not edit here) |
 | Tests | `tests/HeyGenda.Tests/NotesTests.cs`, plus note steps in `CloudLiveTests.cs` |
 
 ## Behaviour
