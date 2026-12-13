@@ -91,6 +91,10 @@ public class DiscoveryTests
     }
 
     [Theory]
+    [InlineData("api.todelora.com", true, false)]
+    [InlineData("api.todelora.dev", false, true)]
+    [InlineData("eu1-api.todelora.dev", false, true)]
+    [InlineData("api.todelora.dev.evil.test", false, false)]
     [InlineData("api.heygenda.com", true, false)]
     [InlineData("eu1-api.heygenda.com", true, false)]
     [InlineData("api.alondra1.dev", false, true)]
@@ -115,6 +119,8 @@ public class DiscoveryTests
         Assert.True(BuildEnvironment.AllowsCloudAddress(new Uri("http://127.0.0.1:8080/")));
         Assert.False(BuildEnvironment.AllowsCloudAddress(new Uri("https://api.alondra1.dev/")));
         Assert.False(BuildEnvironment.AllowsCloudAddress(new Uri("https://api.heygenda.dev/")));
+        Assert.False(BuildEnvironment.AllowsCloudAddress(new Uri("https://api.todelora.dev/")));
+        Assert.True(BuildEnvironment.AllowsCloudAddress(new Uri("https://api.todelora.com/")));
         Assert.False(BuildEnvironment.AllowsCloudAddress(new Uri("http://api.heygenda.com/")));
         Assert.Equal("heygenda", BuildEnvironment.DataFolder);
         Assert.DoesNotContain(".dev.", BuildEnvironment.ApiOrigin);
