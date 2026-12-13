@@ -8,12 +8,14 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $forbidden = if ($Environment -eq "prod") {
-    @("https://api.heygenda.dev", "https://config.heygenda.dev", "https://config2.heygenda.dev", "https://app.heygenda.dev",
+    @("https://api.todelora.dev", "https://config.todelora.dev", "https://config2.todelora.dev", "https://app.todelora.dev",
+      "https://api.heygenda.dev", "https://config.heygenda.dev", "https://config2.heygenda.dev", "https://app.heygenda.dev",
       "https://api.alondra1.dev", "https://config.alondra1.dev", "https://config2.alondra1.dev", "https://app.alondra1.dev")
 } else {
-    @("https://api.heygenda.com", "https://config.heygenda.com", "https://config2.heygenda.com", "https://app.heygenda.com")
+    @("https://api.todelora.com", "https://config.todelora.com", "https://config2.todelora.com", "https://app.todelora.com",
+      "https://api.heygenda.com", "https://config.heygenda.com", "https://config2.heygenda.com", "https://app.heygenda.com")
 }
-$required = if ($Environment -eq "prod") { "https://api.heygenda.com" } else { "https://api.heygenda.dev" }
+$required = if ($Environment -eq "prod") { "https://api.heygenda.com" } else { "https://api.todelora.dev" }
 $files = Get-ChildItem -Path $Path -Recurse -Include *.exe, *.dll -File
 if (-not $files) { throw "No binaries found in $Path" }
 $found = $false
