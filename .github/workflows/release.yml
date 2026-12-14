@@ -1,7 +1,7 @@
 name: release
 
 # Two builds from one commit (completion spec v1.1 §8.2, §10):
-#   - every push to main: a clearly dev-only setup (Hey Genda Dev: own AppId, data folder, dev endpoints), as a
+#   - every push to main: a clearly dev-only setup (Todelora Dev: own AppId, data folder, dev endpoints), as a
 #     workflow artifact and on the rolling "dev-latest" prerelease (public Dev download, owner decision 2026-11-26).
 #   - tag vX.Y.Z (matching MyAppVersion): the prod setup is built and checked, then waits for the reviewers of the
 #     "prod" environment. Only the approved job gets the signing identity (Azure Artifact Signing through GitHub
@@ -56,11 +56,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/dev-latest" -f sha="$GITHUB_SHA" -F force=true >/dev/null 2>&1 || gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/dev-latest -f sha="$GITHUB_SHA" >/dev/null
-          notes="Hey Genda Dev for Windows, built from $GITHUB_SHA on $(date -u +%Y-%m-%d). Development and test version: it installs separately from Hey Genda (own data folder alondra1-dev under Local AppData, kept from before the rename) and talks to the Dev environment only. The setup is not code-signed yet, so Windows SmartScreen asks before running it (More info, Run anyway). SHA-256 in HeyGenda-dev-setup.exe.sha256."
+          notes="Todelora Dev for Windows, built from $GITHUB_SHA on $(date -u +%Y-%m-%d). Development and test version: it installs separately from Todelora (own data folder alondra1-dev under Local AppData, kept from before the rename) and talks to the Dev environment only. The setup is not code-signed yet, so Windows SmartScreen asks before running it (More info, Run anyway). SHA-256 in HeyGenda-dev-setup.exe.sha256."
           if gh release view dev-latest >/dev/null 2>&1; then
-            gh release edit dev-latest --prerelease --title "Hey Genda Dev (latest)" --notes "$notes"
+            gh release edit dev-latest --prerelease --title "Todelora Dev (latest)" --notes "$notes"
           else
-            gh release create dev-latest --prerelease --title "Hey Genda Dev (latest)" --notes "$notes" --verify-tag
+            gh release create dev-latest --prerelease --title "Todelora Dev (latest)" --notes "$notes" --verify-tag
           fi
           # Links shared before the rename (AL1-SPEC-0017) keep working: the same setup under its old name.
           cp artifacts/HeyGenda-dev-setup.exe artifacts/Alondra1-dev-setup.exe
@@ -151,7 +151,7 @@ jobs:
           file-digest: SHA256
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
-          description: Hey Genda setup
+          description: Todelora setup
           description-url: https://todelora.com
           exclude-environment-credential: true
           exclude-workload-identity-credential: true
@@ -177,4 +177,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
-        run: gh release create "${{ github.ref_name }}" artifacts/HeyGenda-setup.exe artifacts/HeyGenda-setup.exe.sha256 --repo "${{ github.repository }}" --title "Hey Genda ${{ github.ref_name }}" --notes "Signed prod build; see docs/DELIVERY-NOTES.md. SHA-256 in HeyGenda-setup.exe.sha256."
+        run: gh release create "${{ github.ref_name }}" artifacts/HeyGenda-setup.exe artifacts/HeyGenda-setup.exe.sha256 --repo "${{ github.repository }}" --title "Todelora ${{ github.ref_name }}" --notes "Signed prod build; see docs/DELIVERY-NOTES.md. SHA-256 in HeyGenda-setup.exe.sha256."
