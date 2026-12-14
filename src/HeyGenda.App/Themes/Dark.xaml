@@ -1,25 +1,27 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- Dark palette, designed separately rather than inverted: deep indigo-slate surfaces, the bird's light lavender for
-       text accents, its lavender-blue for fills, and peach as the warm accent. -->
-  <SolidColorBrush x:Key="ChromeBrush" Color="#16151F"/>
-  <SolidColorBrush x:Key="SurfaceBrush" Color="#1E1D2A"/>
-  <SolidColorBrush x:Key="PanelBrush" Color="#1E1D2A"/>
-  <SolidColorBrush x:Key="HeaderScrimBrush" Color="#0016151F"/>
-  <SolidColorBrush x:Key="SubtleBrush" Color="#252434"/>
-  <SolidColorBrush x:Key="WorkspaceTabBrush" Color="#B3252434"/> <!-- inactive header tabs: a soft block lighter than the chrome -->
-  <SolidColorBrush x:Key="TextBrush" Color="#ECEBF5"/>
-  <SolidColorBrush x:Key="MutedBrush" Color="#A4A3BE"/>         <!-- 6.9:1 on Surface -->
-  <SolidColorBrush x:Key="LineBrush" Color="#33324A"/>
-  <SolidColorBrush x:Key="HoverBrush" Color="#2A293B"/>
-  <SolidColorBrush x:Key="SelectedBrush" Color="#302F54"/>
-  <SolidColorBrush x:Key="BlueBrush" Color="#BEBFF2"/>          <!-- light wing lavender; 8.5:1 on Selected -->
-  <SolidColorBrush x:Key="BrandBrush" Color="#6C6DB0"/>
-  <SolidColorBrush x:Key="BrandDarkBrush" Color="#6C6DB0"/>     <!-- primary hover keeps the brand fill: white on #7E7FC2 is 3.68:1 -->
-  <SolidColorBrush x:Key="PrimaryHoverRingBrush" Color="#BEBFF2"/> <!-- ring that shows the hover instead (link color) -->
-  <SolidColorBrush x:Key="DevBadgeBrush" Color="#C42B1C"/>     <!-- Dev badge: white text 5.0:1 in both themes -->
-  <SolidColorBrush x:Key="OnBrandBrush" Color="#FFFFFF"/>
-  <SolidColorBrush x:Key="AccentWarmBrush" Color="#F4CDB9"/>    <!-- peach breast -->
+  <!-- Dark palette: Todelora blue (D-046, design system 2.0.0), designed separately rather than inverted: deep blue-slate
+       surfaces, a light blue for accent text, a brighter blue fill with dark ink on it. -->
+  <SolidColorBrush x:Key="ChromeBrush" Color="#141D28"/>
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#1B2938"/>
+  <SolidColorBrush x:Key="PanelBrush" Color="#1B2938"/>
+  <SolidColorBrush x:Key="HeaderScrimBrush" Color="#00141D28"/>
+  <SolidColorBrush x:Key="SubtleBrush" Color="#223346"/>
+  <SolidColorBrush x:Key="WorkspaceTabBrush" Color="#B3223346"/> <!-- inactive header tabs: a soft block lighter than the chrome -->
+  <SolidColorBrush x:Key="TextBrush" Color="#E8EFF5"/>
+  <SolidColorBrush x:Key="MutedBrush" Color="#AEC0D0"/>
+  <SolidColorBrush x:Key="LineBrush" Color="#40576B"/>
+  <SolidColorBrush x:Key="HoverBrush" Color="#293E52"/>
+  <SolidColorBrush x:Key="SelectedBrush" Color="#304B63"/>
+  <SolidColorBrush x:Key="BlueBrush" Color="#A4C7E4"/>          <!-- accent text and selected icons -->
+  <SolidColorBrush x:Key="WordmarkAccentBrush" Color="#69A9EE"/>
+  <SolidColorBrush x:Key="BrandBrush" Color="#69A9EE"/>
+  <SolidColorBrush x:Key="BrandDarkBrush" Color="#85BCF5"/>     <!-- primary hover; dark ink 7.8:1 -->
+  <SolidColorBrush x:Key="PrimaryHoverRingBrush" Color="#85BCF5"/> <!-- the hover fill itself: no visible ring -->
+  <SolidColorBrush x:Key="DevBadgeBrush" Color="#C42B1C"/>     <!-- Dev badge: OnDangerBrush text 5.0:1 in both themes -->
+  <SolidColorBrush x:Key="OnBrandBrush" Color="#142536"/>
+  <SolidColorBrush x:Key="OnDangerBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="AccentWarmBrush" Color="#F4CDB9"/>    <!-- warm details, never text -->
   <SolidColorBrush x:Key="DangerBrush" Color="#FF7A7A"/>
   <SolidColorBrush x:Key="DangerSoftBrush" Color="#4A2427"/>
   <SolidColorBrush x:Key="StarBrush" Color="#F2C14E"/>

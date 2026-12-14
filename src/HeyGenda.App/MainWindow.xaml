@@ -11,7 +11,7 @@
         WindowStartupLocation="CenterScreen"
         WindowStyle="None" ResizeMode="CanResize"
         Background="{DynamicResource ChromeBrush}" Foreground="{DynamicResource TextBrush}"
-        FontFamily="Segoe UI" FontSize="13"
+        FontFamily="{StaticResource AppFont}" FontSize="13"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
         PreviewKeyDown="Window_PreviewKeyDown" PreviewMouseDown="Window_PreviewMouseDown" SizeChanged="Window_SizeChanged">
   <Window.Resources>
@@ -54,8 +54,8 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-          <!-- Compact chrome: the two-tone text wordmark only, no bird (D-029, AL1-SPEC-0026 BRAND-05). -->
-          <ui:Wordmark x:Name="Wordmark" FontSize="16" Margin="0,0,0,1" Visibility="{Binding ShowWordmark, Converter={StaticResource BoolVis}}"/>
+          <!-- Compact chrome: the lowercase two-tone text wordmark only, no symbol (D-046, AL1-SPEC-0028 V04). -->
+          <ui:Wordmark x:Name="Wordmark" FontSize="22" Margin="0,0,0,1" Visibility="{Binding ShowWordmark, Converter={StaticResource BoolVis}}"/>
           <Border Style="{StaticResource Chip}" Margin="8,0,0,0" Visibility="{Binding IsDemo, Converter={StaticResource BoolVis}}">
             <TextBlock Text="Demo" FontSize="11" Foreground="{DynamicResource MutedBrush}"/>
           </Border>
@@ -1077,7 +1077,7 @@
       <Border x:Name="DevBadge" Grid.RowSpan="5" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Top"
               Margin="0,4,0,0" Padding="8,1" CornerRadius="6" Background="{DynamicResource DevBadgeBrush}" IsHitTestVisible="False"
               AutomationProperties.Name="Development build">
-        <TextBlock Text="DEV" Foreground="{DynamicResource OnBrandBrush}" FontWeight="SemiBold" FontSize="11"/>
+        <TextBlock Text="DEV" Foreground="{DynamicResource OnDangerBrush}" FontWeight="SemiBold" FontSize="11"/>
       </Border>
     </Grid>
   </Border>

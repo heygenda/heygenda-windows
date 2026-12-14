@@ -1181,7 +1181,7 @@ public static class Dialogs
             Width = width,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             Owner = owner,
-            FontFamily = new FontFamily("Segoe UI"),
+            FontFamily = (FontFamily)Application.Current.FindResource("AppFont"),
             FontSize = 13,
             ShowInTaskbar = false,
             UseLayoutRounding = true,
@@ -1239,15 +1239,16 @@ public static class Dialogs
     /// </summary>
     internal static UIElement BrandMark()
     {
-        var bird = new Image
+        // D-046 lockup: the leaves about 1.15 times the wordmark size, 0.35em apart.
+        var leaves = new Image
         {
             Source = new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/Assets/logo-128.png")),
             Width = 48, Height = 48, VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false,
         };
-        RenderOptions.SetBitmapScalingMode(bird, BitmapScalingMode.HighQuality);
+        RenderOptions.SetBitmapScalingMode(leaves, BitmapScalingMode.HighQuality);
         var mark = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 16) };
-        mark.Children.Add(bird);
-        mark.Children.Add(new Controls.Wordmark { FontSize = 20, Margin = new Thickness(12, 0, 0, 2) });
+        mark.Children.Add(leaves);
+        mark.Children.Add(new Controls.Wordmark { FontSize = 26, Margin = new Thickness(6, 0, 0, 2) });
         return mark;
     }
 

@@ -1,22 +1,28 @@
-/* Todelora Notes editor. Tokens match the Windows themes (Light.xaml / Dark.xaml); the host may override them. */
+/* Todelora Notes editor. Tokens follow design system 2.0.0 (D-046 blue), as the app themes do; the host may override them.
+   Manrope (D-046) ships with the bundle (fonts/, SIL OFL 1.1), so the editor never loads a font from the internet. */
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope-VariableFont_wght.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
 :root {
-  --a1-bg: #FFFFFF; --a1-subtle: #FAF9FD; --a1-text: #2A2940; --a1-muted: #5F5E7A; --a1-line: #E2DFEE;
-  --a1-hover: #F0EEF8; --a1-selected: #E7E5F6; --a1-accent: #55569E; --a1-brand: #6C6DB0; --a1-danger: #C42B1C;
-  --a1-find: #FDE68A; --a1-find-current: #F59E0B; --a1-code: #F3F2F9;
-  --a1-radius: 8px; --a1-btn: 32px; --a1-font: "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  --a1-bg: #FFFFFF; --a1-subtle: #EDF3F7; --a1-text: #23374B; --a1-muted: #52687B; --a1-line: #CCD9E4;
+  --a1-hover: #E7EFF5; --a1-selected: #DCE9F3; --a1-accent: #2468B5; --a1-brand: #2468B5; --a1-danger: #C42B1C;
+  --a1-find: #FDE68A; --a1-find-current: #F59E0B; --a1-code: #EDF3F7;
+  --a1-radius: 8px; --a1-btn: 32px; --a1-font: Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --a1-bg: #1E1D2A; --a1-subtle: #252434; --a1-text: #ECEBF5; --a1-muted: #A4A3BE; --a1-line: #33324A;
-    --a1-hover: #2A293B; --a1-selected: #302F54; --a1-accent: #BEBFF2; --a1-danger: #FF7A7A;
-    --a1-find: #6B5A1E; --a1-find-current: #B7791F; --a1-code: #252434; color-scheme: dark;
+    --a1-bg: #1B2938; --a1-subtle: #223346; --a1-text: #E8EFF5; --a1-muted: #AEC0D0; --a1-line: #40576B;
+    --a1-hover: #293E52; --a1-selected: #304B63; --a1-accent: #A4C7E4; --a1-danger: #FF7A7A;
+    --a1-find: #6B5A1E; --a1-find-current: #B7791F; --a1-code: #223346; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --a1-bg: #1E1D2A; --a1-subtle: #252434; --a1-text: #ECEBF5; --a1-muted: #A4A3BE; --a1-line: #33324A;
-  --a1-hover: #2A293B; --a1-selected: #302F54; --a1-accent: #BEBFF2; --a1-danger: #FF7A7A;
-  --a1-find: #6B5A1E; --a1-find-current: #B7791F; --a1-code: #252434; color-scheme: dark;
+  --a1-bg: #1B2938; --a1-subtle: #223346; --a1-text: #E8EFF5; --a1-muted: #AEC0D0; --a1-line: #40576B;
+  --a1-hover: #293E52; --a1-selected: #304B63; --a1-accent: #A4C7E4; --a1-danger: #FF7A7A;
+  --a1-find: #6B5A1E; --a1-find-current: #B7791F; --a1-code: #223346; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }

@@ -189,52 +189,81 @@ public class UiDesignTests
         }
     }
 
-    // ---------- Brand (AL1-SPEC-0026, D-029) ----------
+    // ---------- Brand (AL1-SPEC-0028 V04, D-046) ----------
 
     [Fact]
-    public void Header_shows_the_text_wordmark_and_no_bird()
+    public void Header_shows_the_text_wordmark_and_no_symbol()
     {
         var window = XDocument.Load(Path.Combine(App, "MainWindow.xaml"));
         XNamespace ui = "clr-namespace:HeyGenda.App.Controls";
         var header = window.Descendants(Wpf + "Grid").Single(element => (string?)element.Attribute(Xaml + "Name") == "Header");
         var wordmark = Assert.Single(header.Descendants(ui + "Wordmark"));
         Assert.Equal("Wordmark", (string?)wordmark.Attribute(Xaml + "Name"));
-        // Compact chrome: no picture at all in the header (the bird is for icons, welcome and About), same height.
+        // Compact chrome: no picture at all in the header (the leaves are for icons, welcome and About), same height.
         Assert.Empty(header.Descendants(Wpf + "Image"));
         Assert.DoesNotContain("logo-", header.ToString(), StringComparison.Ordinal);
         Assert.Equal("{StaticResource HeaderHeight}", (string?)header.Attribute("Height"));
-        // Welcome and About show the bird beside the same wordmark.
+        // Welcome and About show the leaves beside the same wordmark.
         var dialogs = File.ReadAllText(Path.Combine(App, "Dialogs.cs"));
         Assert.Equal(2, Regex.Matches(dialogs, @"Children\.Add\(BrandMark\(\)\)").Count);
     }
 
     [Fact]
-    public void Wordmark_is_two_tone_live_text_with_one_accessible_name()
+    public void Wordmark_is_lowercase_two_tone_live_text_with_one_accessible_name()
     {
-        string? text = null, name = null, weight = null;
+        string? text = null, name = null, weight = null, peerName = null;
+        var size = System.Windows.Size.Empty;
         object? primary = null, accent = null;
         var thread = new Thread(() =>
         {
-            var wordmark = new HeyGenda.App.Controls.Wordmark();
-            var runs = wordmark.Inlines.OfType<System.Windows.Documents.Run>().ToList();
-            text = string.Concat(runs.Select(run => run.Text));
+            var wordmark = new HeyGenda.App.Controls.Wordmark { FontSize = 22 };
+            text = HeyGenda.App.Controls.Wordmark.Primary + "|" + HeyGenda.App.Controls.Wordmark.Accent;
             name = System.Windows.Automation.AutomationProperties.GetName(wordmark);
+            peerName = System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(wordmark).GetName();
             weight = wordmark.FontWeight.ToString();
-            primary = runs[0].ReadLocalValue(System.Windows.Documents.TextElement.ForegroundProperty);
-            accent = runs[^1].ReadLocalValue(System.Windows.Documents.TextElement.ForegroundProperty);
+            primary = wordmark.ReadLocalValue(HeyGenda.App.Controls.Wordmark.PrimaryBrushProperty);
+            accent = wordmark.ReadLocalValue(HeyGenda.App.Controls.Wordmark.AccentBrushProperty);
+            wordmark.Measure(new System.Windows.Size(double.PositiveInfinity, double.PositiveInfinity));
+            size = wordmark.DesiredSize;
         });
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
         thread.Join();
-        Assert.Equal("Todelora", text);
+        Assert.Equal("tode|lora", text);
+        Assert.True(size.Width > 60 && Math.Abs(size.Height - 22 * 1.1) < 0.01, size.ToString());
         Assert.Equal("Todelora", name);
+        Assert.Equal("Todelora", peerName);
         Assert.Equal("SemiBold", weight);
-        // Theme brushes by reference, so the colors follow light and dark: primary text, then accent text (link token).
+        Assert.Equal(-0.035, HeyGenda.App.Controls.Wordmark.LetterSpacingEm);
+        // Theme brushes by reference, so the colors follow light and dark: primary text, then the wordmark accent.
         Assert.Equal("TextBrush", ResourceKey(primary));
-        Assert.Equal("BlueBrush", ResourceKey(accent));
+        Assert.Equal("WordmarkAccentBrush", ResourceKey(accent));
 
         static string? ResourceKey(object? value) =>
             value?.GetType().GetProperty("ResourceKey", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic)?.GetValue(value) as string;
+    }
+
+    [Fact]
+    public void Manrope_is_bundled_with_its_license_and_is_the_app_font()
+    {
+        // heygenda-strategy 04-design/brand/fonts/generated/MANIFEST.json (D-046), never edited here.
+        var expected = new Dictionary<string, string>
+        {
+            ["Manrope-Regular.ttf"] = "2602c71d1f36c96da0022706f15da7d51102d19d10510b77b5a39bf861122807",
+            ["Manrope-Medium.ttf"] = "729037f5dc28daa949c5ce8e69d945bf14faf2649db737e6eb085c120c778dd0",
+            ["Manrope-SemiBold.ttf"] = "2b2ab8c077256d2849465199657f042e36588a7b88d345acd2ab4e5807ebef99",
+            ["Manrope-Bold.ttf"] = "f9696798e2d82d52207ac00c4462bc86999d371ab87401db4067feb3def4d27b",
+        };
+        var fonts = Path.Combine(App, "Assets", "Fonts");
+        foreach (var (file, hash) in expected)
+            Assert.Equal(hash, Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(Path.Combine(fonts, file)))));
+        Assert.Contains("SIL OPEN FONT LICENSE Version 1.1", File.ReadAllText(Path.Combine(fonts, "OFL.txt")));
+        Assert.Contains("Assets/Fonts/#Manrope, Segoe UI", File.ReadAllText(Path.Combine(App, "Themes", "Controls.xaml")));
+        // Text uses the app font; Segoe MDL2 Assets stays for glyph icons and Segoe UI only for printed paper.
+        foreach (var file in Directory.EnumerateFiles(App, "*.*", SearchOption.AllDirectories)
+                     .Where(f => (f.EndsWith(".xaml") || f.EndsWith(".cs")) && !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)
+                                 && !f.EndsWith("TodoPrinter.cs") && !f.EndsWith("Wordmark.cs")))
+            Assert.DoesNotMatch(@"FontFamily(=""|\s*=\s*new FontFamily\(""|"" Value="")Segoe UI""", File.ReadAllText(file));
     }
 
     // ---------- Themes ----------
@@ -273,8 +302,11 @@ public class UiDesignTests
         Check("MutedBrush", "SubtleBrush", 4.5);
         Check("BlueBrush", "SelectedBrush", 4.5);
         Check("BlueBrush", "SurfaceBrush", 4.5);
-        Check("BlueBrush", "ChromeBrush", 4.5);        // "lora" of the header wordmark (D-029, D-040)
+        Check("BlueBrush", "ChromeBrush", 4.5);
+        Check("WordmarkAccentBrush", "ChromeBrush", 4.5);  // "lora" of the header wordmark (D-046)
         Check("OnBrandBrush", "BrandBrush", 4.5);
+        Check("OnBrandBrush", "BrandDarkBrush", 4.5);
+        Check("OnDangerBrush", "DevBadgeBrush", 4.5);
         Check("DangerBrush", "SurfaceBrush", 4.5);
         Check("SuccessBrush", "SurfaceBrush", 3);
         Check("StarBrush", "SurfaceBrush", 3);

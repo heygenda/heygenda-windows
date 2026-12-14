@@ -44,7 +44,7 @@ class DesignLint(unittest.TestCase):
         themes["dark"]["TextBrush"] = "#FFFFFF"
         themes["light"]["NewBrush"] = "#123456"
         found = "\n".join(dl.theme_problems(self.ds, themes))
-        self.assertIn("dark: TextBrush is #FFFFFF, the design system gives #ECEBF5", found)
+        self.assertIn("dark: TextBrush is #FFFFFF, the design system gives #E8EFF5", found)
         self.assertIn("light: NewBrush #123456 is not in design/token-map.json", found)
         self.assertIn("define different brushes", found)
 

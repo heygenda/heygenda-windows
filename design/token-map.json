@@ -16,22 +16,29 @@
     "HoverBrush": "hover",
     "SelectedBrush": "selected",
     "BlueBrush": "link",
+    "WordmarkAccentBrush": "wordmark-accent",
     "BrandBrush": "brand",
     "OnBrandBrush": "on-brand",
+    "OnDangerBrush": {
+      "light": "on-brand.light",
+      "dark": "on-brand.light",
+      "$comment": "White on the Dev badge's danger fill in both themes; dark on-brand is dark ink for the light dark-theme brand fill."
+    },
     "AccentWarmBrush": "warm",
     "BrandDarkBrush": {
       "light": "brand-hover",
-      "dark": "brand",
-      "$comment": "Primary hover fill; dark keeps the brand fill (white on dark brand-hover is 3.68:1) and shows PrimaryHoverRingBrush."
+      "dark": "brand-hover",
+      "$comment": "Primary hover fill: on-brand ink is 7.5:1 (light) and 7.8:1 (dark) on it (D-046)."
     },
     "PrimaryHoverRingBrush": {
       "light": "brand-hover",
-      "dark": "link"
+      "dark": "brand-hover",
+      "$comment": "The hover fill itself: no visible ring in either theme since D-046."
     },
     "DevBadgeBrush": {
       "light": "danger.light",
       "dark": "danger.light",
-      "$comment": "White text needs the light danger value in both themes (5.0:1)."
+      "$comment": "White text (OnDangerBrush) needs the light danger value in both themes (5.0:1)."
     },
     "DangerBrush": "danger",
     "DangerSoftBrush": "danger-soft",
@@ -111,7 +118,7 @@
     },
     {
       "file": "src/HeyGenda.App/ViewModels/MainViewModel.cs",
-      "contains": "new(\"transparent\", \"#2A2940\", \"#55569E\")",
+      "contains": "new(\"transparent\", \"#23374B\", \"#2468B5\")",
       "reason": "Initial plain-text colors (text.light, link.light) until the theme's are read."
     },
     {
@@ -179,10 +186,6 @@
         "BrandDarkBrush"
       ],
       [
-        "OnBrandBrush",
-        "DevBadgeBrush"
-      ],
-      [
         "DangerBrush",
         "SurfaceBrush"
       ],
@@ -193,6 +196,18 @@
       [
         "SuccessBrush",
         "SurfaceBrush"
+      ],
+      [
+        "WordmarkAccentBrush",
+        "ChromeBrush"
+      ],
+      [
+        "WordmarkAccentBrush",
+        "SurfaceBrush"
+      ],
+      [
+        "OnDangerBrush",
+        "DevBadgeBrush"
       ]
     ],
     "nonText": [

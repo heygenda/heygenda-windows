@@ -4,8 +4,10 @@
   "schemaVersion": 1,
   "tiptap": "3.32.3",
   "files": {
-    "editor.html": "903ede1b3bc8fc79392ea57c207a73846168070c7e516172faa7d98192540d74",
+    "editor.html": "062f9b58099fb6d347f6ee5963b5be8f0898e3a063a9b88b7ae8c22c9f56d1ad",
     "editor.js": "42b6ca2334712551f56b5cc6734448acfaecfc6d5b48052e14a0f7969b6aa431",
-    "editor.css": "fe6d3988a5a575ebfe0a82c3d90fd601eb2d798030b55c0a6bf82ee6dc9c95eb"
+    "editor.css": "989d5bec02c24b1ce8f5d9313f0db17a9d92953a7168e38f1c63eb746bb399ec",
+    "fonts/Manrope-VariableFont_wght.woff2": "30b83738add8c9edd9e3450b98036a9a8fb5668d0cbd4eb0ce5fe6761197f21f",
+    "fonts/OFL.txt": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
   }
 }
