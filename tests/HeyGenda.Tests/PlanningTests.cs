@@ -119,6 +119,6 @@ public class PlanningTests
         Assert.Equal(PlanningModel.GatePlanBody, PlanningModel.ErrorMessage("PLAN_REQUIRED", "x"));
         Assert.EndsWith("/pricing/", PlanningModel.PlansUrl.ToString());
         var usage = (JsonObject)JsonNode.Parse("""{"available":true,"quota":{"plan":"free","scope":"user","limit":0,"used":0,"remaining":0,"resets_at":"2026-12-01T00:00:00Z","entitled":false}}""")!;
-        Assert.Equal(["Plan for me is part of Personal and Friends & Family. Your plan doesn't include it."], PlanningModel.UsageLines(usage, _ => ""));
+        Assert.Equal(["Plan for me is part of Personal and Friends & Family, which are not available yet."], PlanningModel.UsageLines(usage, _ => ""));
     }
 }

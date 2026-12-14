@@ -157,7 +157,7 @@ public static class PlanningModel
         if (usage["quota"] is not JsonObject q)
             return [];
         if (!Entitled(usage))
-            return ["Plan for me is part of Personal and Friends & Family. Your plan doesn't include it."];
+            return ["Plan for me is part of Personal and Friends & Family, which are not available yet."];
         static int N(JsonObject? o, string key) => o?[key] is JsonValue v && v.TryGetValue<int>(out var n) ? n : 0;
         var who = Str(q["scope"]) == "tenant" ? "this space" : "you";
         var remaining = N(q, "remaining");

@@ -27,6 +27,6 @@ public sealed class AttachmentAccessTests
     [Fact]
     public void The_note_is_the_same_as_on_the_web_and_android()
     {
-        Assert.Equal("Attachments are part of Personal and Friends & Family. Your tasks and lists are not affected.", AttachmentAccessRules.PlanNote);
+        Assert.Equal("Attachments are part of Personal and Friends & Family, which are not available yet. Your tasks and lists are not affected.", AttachmentAccessRules.PlanNote);
     }
 }

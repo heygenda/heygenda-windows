@@ -15,7 +15,7 @@ public enum AttachmentAccess
 public static class AttachmentAccessRules
 {
     /// <summary>Shown where files would be added when the plan has none (the same words as the Web and Android apps).</summary>
-    public const string PlanNote = "Attachments are part of Personal and Friends & Family. Your tasks and lists are not affected.";
+    public const string PlanNote = "Attachments are part of Personal and Friends & Family, which are not available yet. Your tasks and lists are not affected.";
 
     /// <summary>Files can be added without an account and on a plan with attachments; recovery keeps existing files only.</summary>
     public static bool CanAdd(AttachmentAccess access) => access is AttachmentAccess.Local or AttachmentAccess.Available;
