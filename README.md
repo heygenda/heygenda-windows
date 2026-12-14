@@ -25,7 +25,7 @@
 - **Notes:** rich text with tables, checklists and pictures, folders, search, links to tasks, events and mail, and export. Stored locally; the same editor as the Android app.
 - **Calendar and Contacts:** from your connected Microsoft 365 or Google accounts, with meeting notes for any event.
 - **Optional cloud (paid plans):** Cloud Sync of tasks and notes with Android and other PCs, and a Mail Archive with search.
-- **Your look:** light and dark themes in the Todelora lavender palette, custom colors, and background pictures that are processed on your PC.
+- **Your look:** light and dark themes in the Todelora blue palette, custom colors, and background pictures that are processed on your PC.
 - **Simple install:** a per-user setup with no administrator prompt. Updates and uninstalls never touch your data.
 
 See [docs/FEATURES.md](docs/FEATURES.md) for the complete list, and [docs/FEATURE-MAP.md](docs/FEATURE-MAP.md) for every atomic feature with its code and tests.
@@ -117,7 +117,7 @@ The optional cloud (Go API, OpenAPI contract, the shared notes editor, decisions
 
 <img src="docs/images/heygenda-logo-512.png" alt="Todelora logo" width="128">
 
-The Todelora bird is in [`docs/images`](docs/images):
+The Todelora leaves (D-046) are in [`docs/images`](docs/images):
 - transparent PNGs at 64, 512, and 1024 px;
 - the README banner.
 

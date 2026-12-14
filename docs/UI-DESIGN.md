@@ -18,7 +18,7 @@ Screenshots are produced by the app itself: `HeyGenda.exe --demo --snapshot=<fil
 
 | Row | Height | Contents |
 | --- | --- | --- |
-| Application header | 56 px | “Todelora” text wordmark (no bird, D-029) · workspace tabs: Mail, Calendar, To-do, Notes, Contacts, Chat (Soon) · contextual search · Settings · window buttons |
+| Application header | 56 px | “todelora” text wordmark (no symbol, D-046) · workspace tabs: Mail, Calendar, To-do, Notes, Contacts, Chat (Soon) · contextual search · Settings · window buttons |
 | Module toolbar | 48 px | Mail: Sync button with connection status, folder tabs, New / Reply / Reply all / Forward / Archive / Delete / Mark read or unread, View settings, More. Calendar: Sync button, account selector, month navigation. To-do: sort, filter, important, undo, More. Notes: note selector, New note. Contacts: count. Chat: “Coming later”. |
 
 The old module-navigation row, the “Mail” title, and the account/status text row are gone. Connection status (Up to date, Syncing…, Offline, Sync failed, Sample data, No accounts) is a colored dot with a label inside the Sync button at the start of the toolbar (Mail, Calendar, Notes, Contacts); pressing it syncs every account (F5), and the full text (per account, or the sync summary) is its tooltip and accessible name. Mail chooses its account and grouping (By account, the default, or Together) in View settings, together with folder and reading-pane position and density; Calendar, Notes, and Contacts keep the account selector after the Sync button. Due task reminders float over the content as cards instead of occupying a row.
@@ -107,25 +107,27 @@ Spacing follows 4 / 8 / 12 / 16 / 20 / 24 (panel padding 16, field gap 8, sectio
 
 | Color token | Light | Dark | Role |
 | --- | --- | --- | --- |
-| ChromeBrush | #F6F4FA | #16151F | application base (lavender-tinted) |
-| SurfaceBrush | #FFFFFF | #1E1D2A | popups, inputs (always opaque) |
-| PanelBrush | #FFFFFF | #1E1D2A | main panels; 88% opaque when a background picture is on (text keeps 4.5:1 over any picture) |
-| HeaderScrimBrush | transparent | transparent | 45% of the base color behind the header when a picture is on |
-| SubtleBrush | #FAF9FD | #252434 | toolbar fields, cards |
-| TextBrush | #2A2940 | #ECEBF5 | text (deep indigo slate / near white) |
-| MutedBrush | #5F5E7A | #A4A3BE | secondary text, inactive icons |
-| LineBrush | #E2DFEE | #33324A | borders, dividers |
-| HoverBrush | #F0EEF8 | #2A293B | hover |
-| SelectedBrush | #E7E5F6 | #302F54 | selection, active navigation |
-| BlueBrush | #55569E | #BEBFF2 | accent text and selected icons (deep / light wing lavender) |
-| BrandBrush | #6C6DB0 | #6C6DB0 | primary buttons, focus ring, status dot (wing lavender-blue) |
-| BrandDarkBrush | #56579A | #7E7FC2 | primary button hover |
-| AccentWarmBrush | #F1C2AA | #F4CDB9 | warm accent: icon details, calendar event marks (peach breast) |
+| ChromeBrush | #F5F8FB | #141D28 | application base (cool off-white / deep blue slate) |
+| SurfaceBrush | #FFFFFF | #1B2938 | popups, inputs (always opaque) |
+| PanelBrush | #FFFFFF | #1B2938 | main panels; 89% opaque when a background picture is on (text keeps 4.5:1 over any picture) |
+| HeaderScrimBrush | transparent | transparent | 70% of the base color behind the header when a picture is on |
+| SubtleBrush | #EDF3F7 | #223346 | toolbar fields, cards |
+| TextBrush | #23374B | #E8EFF5 | text (deep blue slate / near white) |
+| MutedBrush | #52687B | #AEC0D0 | secondary text, inactive icons |
+| LineBrush | #CCD9E4 | #40576B | borders, dividers |
+| HoverBrush | #E7EFF5 | #293E52 | hover |
+| SelectedBrush | #DCE9F3 | #304B63 | selection, active navigation |
+| BlueBrush | #2468B5 | #A4C7E4 | accent text and selected icons |
+| WordmarkAccentBrush | #2468B5 | #69A9EE | “lora” of the wordmark (header and brand surfaces only) |
+| BrandBrush | #2468B5 | #69A9EE | primary buttons, focus ring, status dot |
+| OnBrandBrush | #FFFFFF | #142536 | text on primary buttons (dark ink on the dark theme's lighter blue) |
+| BrandDarkBrush | #1C5596 | #85BCF5 | primary button hover |
+| AccentWarmBrush | #F1C2AA | #F4CDB9 | warm accent: icon details, calendar event marks |
 | Danger / Success / Star | | | errors and overdue / completion / importance (unchanged; they carry meaning, not branding) |
 
-The palette comes from the Todelora bird logo: wings #9397C4 to #D8D5EB, breast #F9DCCE, ground #FCF6F7. The logo's own lavender is too light for white button text (about 2.5:1), so brand fills use a deeper #6C6DB0 (4.7:1 with white), and accent text uses #55569E in the light theme (5.4:1 on the selected color).
+The palette is the owner-approved Todelora blue (D-046, design system 2.0.0, heygenda-strategy `design-system/TODELORA-BRAND-PROPOSAL.md`), pinned in `design/tokens` and mapped by `design/token-map.json` (`tools/design_lint.py`). Type is Manrope (Regular, Medium, SemiBold, Bold bundled in `Assets/Fonts`, SIL OFL 1.1; resource `AppFont`), with Segoe UI for glyphs Manrope lacks and Segoe MDL2 Assets for icon glyphs.
 
-**Wordmark (D-029, D-040, AL1-SPEC-0026).** Compact chrome (the header) shows only the text wordmark `Controls/Wordmark.cs`: “Tode” in `TextBrush`, “lora” in `BlueBrush` (design token `link`: #55569E light, #BEBFF2 dark, at least 4.5:1 on the chrome and surfaces, checked by `UiDesignTests`), semibold, accessible name “Todelora”. The bird (D-027 assets, never redrawn) is the app icon and appears beside the wordmark only on the welcome and About pages (`Dialogs.BrandMark`). `UiDesignTests` checks WCAG contrast for text, muted text, accents, and button text in both themes.
+**Wordmark (D-046, AL1-SPEC-0028 V04).** Compact chrome (the header) shows only the lowercase text wordmark `Controls/Wordmark.cs`: “tode” in `TextBrush`, “lora” in `WordmarkAccentBrush` (#2468B5 light, #69A9EE dark, at least 4.5:1 on the chrome and surfaces, checked by `UiDesignTests`), Manrope SemiBold at 22 px, letter spacing -0.035em (drawn as glyph runs, since WPF text has no letter spacing), line height 1.1, one accessible name “Todelora”. The leaves (D-046 assets, never redrawn) are the app icon and appear beside the wordmark only on the welcome and About pages (`Dialogs.BrandMark`). `UiDesignTests` checks WCAG contrast for text, muted text, accents, and button text in both themes.
 
 ### Message list and toolbar details
 
@@ -163,7 +165,7 @@ Settings → Background:
 
 Changes preview live on the main window; Save settings keeps them, closing Settings without saving restores the previous background and removes any picture copied in that session. Settings persist in `config.json` (`appearance.background`); older config files get the defaults.
 
-The picture sits behind the whole window and shows through the gaps and faintly behind the main panels (88% opaque, so even muted text keeps 4.5:1 contrast over a white or black area; `LegibilityTests`) and the header (a 45% scrim of the base color behind the labels). Its brightness adapts to the theme: in dark mode a light picture is darkened toward a 36% average, in light mode a dark picture is lifted toward 72%, so text over it stays readable while the picture keeps its detail. Popups, menus, inputs, and message bodies stay opaque.
+The picture sits behind the whole window and shows through the gaps and faintly behind the main panels (89% opaque, so even muted text keeps 4.5:1 contrast over a white or black area; `LegibilityTests`) and the header (a 70% scrim of the base color behind the labels, so the wordmark accent keeps 4.5:1). Its brightness adapts to the theme: in dark mode a light picture is darkened toward a 36% average, in light mode a dark picture is lifted toward 72%, so text over it stays readable while the picture keeps its detail. Popups, menus, inputs, and message bodies stay opaque.
 
 The built-in pictures are original artwork drawn for Todelora by `design/backgrounds/generate.ps1` (no third-party content) and bundled in the app (about 380 KB in total). Nothing is downloaded at runtime.
 

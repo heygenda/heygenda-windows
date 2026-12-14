@@ -1,4 +1,5 @@
-# Renders the Todelora setup wizard images from bird-1024.png (the transparent logo cutout).
+# Renders the Todelora setup wizard images from leaves-1024.png (heygenda-strategy 04-design/brand/generated/symbol/
+# todelora-symbol-1024.png, D-046) and the bundled Manrope (src/HeyGenda.App/Assets/Fonts, SIL OFL 1.1).
 # Output: wizard-<w>.bmp (Welcome/Finish side panel) and small-<s>.bmp (page header), one per Windows DPI scale,
 # plus docs/images/heygenda-banner.png for the README.
 # Run with Windows PowerShell:  powershell -NoProfile -ExecutionPolicy Bypass -File installer\branding\make-branding.ps1
@@ -25,149 +26,109 @@ public static class HeyGendaBranding
         return g;
     }
 
-    // The two-tone wordmark (D-029, AL1-SPEC-0026): "Hey" in the light theme's primary text (#2A2940), "Genda" in its
-    // accent text, the link token (#55569E). Draws from (x, y), or centered on x when center is true.
+    // The lowercase two-tone wordmark (D-046): "tode" in the light theme's primary text (#23374B), "lora" in its
+    // wordmark-accent (#2468B5); Manrope SemiBold, letter spacing -0.035em (drawn glyph by glyph). Draws from (x, y),
+    // or centered on x when center is true.
+    static float Width(Graphics g, Font font, string text, StringFormat f)
+    {
+        float w = 0;
+        foreach (char c in text) w += g.MeasureString(c.ToString(), font, PointF.Empty, f).Width - 0.035f * font.Size;
+        return w;
+    }
+
+    static float Draw(Graphics g, Font font, string text, Brush brush, float x, float y, StringFormat f)
+    {
+        foreach (char c in text)
+        {
+            g.DrawString(c.ToString(), font, brush, x, y, f);
+            x += g.MeasureString(c.ToString(), font, PointF.Empty, f).Width - 0.035f * font.Size;
+        }
+        return x;
+    }
+
     static void Wordmark(Graphics g, Font font, float x, float y, bool center)
     {
         StringFormat f = (StringFormat)StringFormat.GenericTypographic.Clone();
         f.FormatFlags |= StringFormatFlags.MeasureTrailingSpaces;
-        float hey = g.MeasureString("Hey ", font, PointF.Empty, f).Width;
-        float genda = g.MeasureString("Genda", font, PointF.Empty, f).Width;
-        if (center) x -= (hey + genda) / 2f;
-        using (SolidBrush text = new SolidBrush(C(0x2A2940)))
-            g.DrawString("Hey ", font, text, x, y, f);
-        using (SolidBrush accent = new SolidBrush(C(0x55569E)))
-            g.DrawString("Genda", font, accent, x + hey, y, f);
+        if (center) x -= (Width(g, font, "tode", f) + Width(g, font, "lora", f)) / 2f;
+        using (SolidBrush text = new SolidBrush(C(0x23374B)))
+        using (SolidBrush accent = new SolidBrush(C(0x2468B5)))
+            Draw(g, font, "lora", accent, Draw(g, font, "tode", text, x, y, f), y, f);
     }
 
-    // Side panel shown on the Welcome and Finish pages (base size 164 x 314).
-    public static void Wizard(string birdPath, string outPath, int w, int h)
+    // Side panel shown on the Welcome and Finish pages (base size 164 x 314): the leaves and the wordmark on the page
+    // color (#F5F8FB), no gradient, glow or decoration (D-046).
+    public static void Wizard(string leavesPath, FontFamily family, string outPath, int w, int h)
     {
         float s = w / 164f;
-        using (Bitmap bird = new Bitmap(birdPath))
+        using (Bitmap leaves = new Bitmap(leavesPath))
         using (Bitmap bmp = new Bitmap(w, h, PixelFormat.Format24bppRgb))
         using (Graphics g = Prepare(bmp))
         {
-            using (LinearGradientBrush bg = new LinearGradientBrush(new Rectangle(0, 0, w, h), C(0xFBF9FE), C(0xD3D1EC), 90f))
-                g.FillRectangle(bg, 0, 0, w, h);
-
-            // Soft peach glow behind the bird.
-            using (GraphicsPath glow = new GraphicsPath())
-            {
-                float r = 70 * s, cx = w / 2f, cy = 92 * s;
-                glow.AddEllipse(cx - r, cy - r, 2 * r, 2 * r);
-                using (PathGradientBrush pb = new PathGradientBrush(glow))
-                {
-                    pb.CenterColor = Color.FromArgb(150, C(0xF9DCCE));
-                    pb.SurroundColors = new Color[] { Color.FromArgb(0, C(0xF9DCCE)) };
-                    g.FillPath(pb, glow);
-                }
-            }
-
-            // Lavender wave near the bottom, echoing the wings.
-            using (GraphicsPath wave = new GraphicsPath())
-            {
-                wave.AddBezier(0, h * 0.80f, w * 0.35f, h * 0.72f, w * 0.65f, h * 0.90f, w, h * 0.78f);
-                wave.AddLine(w, h * 0.78f, w, h);
-                wave.AddLine(w, h, 0, h);
-                wave.CloseFigure();
-                using (SolidBrush wb = new SolidBrush(Color.FromArgb(70, C(0x9397C4))))
-                    g.FillPath(wb, wave);
-            }
-            using (GraphicsPath wave2 = new GraphicsPath())
-            {
-                wave2.AddBezier(0, h * 0.88f, w * 0.40f, h * 0.82f, w * 0.70f, h * 0.96f, w, h * 0.86f);
-                wave2.AddLine(w, h * 0.86f, w, h);
-                wave2.AddLine(w, h, 0, h);
-                wave2.CloseFigure();
-                using (SolidBrush wb = new SolidBrush(Color.FromArgb(90, C(0x6C6DB0))))
-                    g.FillPath(wb, wave2);
-            }
-
-            float bs = 112 * s;
-            g.DrawImage(bird, (w - bs) / 2f, 36 * s, bs, bs);
-
+            g.Clear(C(0xF5F8FB));
+            float bs = 104 * s;
+            g.DrawImage(leaves, (w - bs) / 2f, 44 * s, bs, bs);
             StringFormat center = new StringFormat();
             center.Alignment = StringAlignment.Center;
-            using (Font title = new Font("Segoe UI Semibold", 22 * s, FontStyle.Regular, GraphicsUnit.Pixel))
-                Wordmark(g, title, w / 2f, 160 * s, true);
-            using (Font tag = new Font("Segoe UI", 10.5f * s, FontStyle.Regular, GraphicsUnit.Pixel))
-            using (SolidBrush mb = new SolidBrush(C(0x5F5E7A)))
-                g.DrawString("To-do " + (char)0xB7 + " Calendar " + (char)0xB7 + " Mail", tag, mb, new RectangleF(0, 192 * s, w, 18 * s), center);
-            using (Pen accent = new Pen(C(0xF1C2AA), 2 * s))
-                g.DrawLine(accent, w / 2f - 14 * s, 216 * s, w / 2f + 14 * s, 216 * s);
-
+            using (Font title = new Font(family, 26 * s, FontStyle.Regular, GraphicsUnit.Pixel))
+                Wordmark(g, title, w / 2f, 158 * s, true);
+            using (Font tag = new Font(family, 10.5f * s, FontStyle.Regular, GraphicsUnit.Pixel))
+            using (SolidBrush mb = new SolidBrush(C(0x52687B)))
+                g.DrawString("To-do " + (char)0xB7 + " Calendar " + (char)0xB7 + " Mail", tag, mb, new RectangleF(0, 196 * s, w, 18 * s), center);
             bmp.Save(outPath, ImageFormat.Bmp);
         }
     }
 
-    // Header image on the inner pages (base size 55 x 55): the bird on white, matching the header panel.
-    public static void Small(string birdPath, string outPath, int size)
+    // Header image on the inner pages (base size 55 x 55): the leaves on white, matching the header panel.
+    public static void Small(string leavesPath, string outPath, int size)
     {
-        using (Bitmap bird = new Bitmap(birdPath))
+        using (Bitmap leaves = new Bitmap(leavesPath))
         using (Bitmap bmp = new Bitmap(size, size, PixelFormat.Format24bppRgb))
         using (Graphics g = Prepare(bmp))
         {
             g.Clear(Color.White);
-            float pad = size * 0.04f;
-            g.DrawImage(bird, pad, pad, size - 2 * pad, size - 2 * pad);
+            float pad = size * 0.06f;
+            g.DrawImage(leaves, pad, pad, size - 2 * pad, size - 2 * pad);
             bmp.Save(outPath, ImageFormat.Bmp);
         }
     }
 
-    // README banner (1280 x 400 PNG): the bird, the wordmark, and the tagline on the same lavender ground as the wizard.
-    public static void Banner(string birdPath, string outPath)
+    // README banner (1280 x 400 PNG): the leaves, the wordmark and the tagline on the page color.
+    public static void Banner(string leavesPath, FontFamily family, FontFamily regular, string outPath)
     {
         int w = 1280, h = 400;
-        using (Bitmap bird = new Bitmap(birdPath))
+        using (Bitmap leaves = new Bitmap(leavesPath))
         using (Bitmap bmp = new Bitmap(w, h, PixelFormat.Format24bppRgb))
         using (Graphics g = Prepare(bmp))
         {
-            using (LinearGradientBrush bg = new LinearGradientBrush(new Rectangle(0, 0, w, h), C(0xFBF9FE), C(0xDCDAF0), 20f))
-                g.FillRectangle(bg, 0, 0, w, h);
-            using (GraphicsPath glow = new GraphicsPath())
-            {
-                float r = 230, cx = 300, cy = 190;
-                glow.AddEllipse(cx - r, cy - r, 2 * r, 2 * r);
-                using (PathGradientBrush pb = new PathGradientBrush(glow))
-                {
-                    pb.CenterColor = Color.FromArgb(150, C(0xF9DCCE));
-                    pb.SurroundColors = new Color[] { Color.FromArgb(0, C(0xF9DCCE)) };
-                    g.FillPath(pb, glow);
-                }
-            }
-            using (GraphicsPath wave = new GraphicsPath())
-            {
-                wave.AddBezier(0, h * 0.86f, w * 0.30f, h * 0.76f, w * 0.65f, h * 0.98f, w, h * 0.82f);
-                wave.AddLine(w, h * 0.82f, w, h);
-                wave.AddLine(w, h, 0, h);
-                wave.CloseFigure();
-                using (SolidBrush wb = new SolidBrush(Color.FromArgb(70, C(0x9397C4))))
-                    g.FillPath(wb, wave);
-            }
-            g.DrawImage(bird, 110, 40, 300, 300);
-            using (Font title = new Font("Segoe UI Semibold", 104, FontStyle.Regular, GraphicsUnit.Pixel))
-                Wordmark(g, title, 470, 88, false);
-            using (Font tag = new Font("Segoe UI", 32, FontStyle.Regular, GraphicsUnit.Pixel))
-            using (SolidBrush mb = new SolidBrush(C(0x5F5E7A)))
-                g.DrawString("Your everyday tasks, simply organized. On Windows.", tag, mb, 466, 236);
-            using (Pen accent = new Pen(C(0xF1C2AA), 5))
-                g.DrawLine(accent, 470, 300, 560, 300);
+            g.Clear(C(0xF5F8FB));
+            g.DrawImage(leaves, 110, 50, 300, 300);
+            using (Font title = new Font(family, 112, FontStyle.Regular, GraphicsUnit.Pixel))
+                Wordmark(g, title, 470, 92, false);
+            using (Font tag = new Font(regular, 32, FontStyle.Regular, GraphicsUnit.Pixel))
+            using (SolidBrush mb = new SolidBrush(C(0x52687B)))
+                g.DrawString("Your everyday tasks, simply organized. On Windows.", tag, mb, 466, 246);
             bmp.Save(outPath, ImageFormat.Png);
         }
     }
 }
 "@
 $here = $PSScriptRoot
-$bird = Join-Path $here "bird-1024.png"
+$leaves = Join-Path $here "leaves-1024.png"
 # The README banner belongs to the repository's docs folder: installer\branding -> repository root.
 $repoRoot = Split-Path -Parent (Split-Path -Parent $here)
+$fonts = New-Object System.Drawing.Text.PrivateFontCollection
+$fonts.AddFontFile((Join-Path $repoRoot "src\HeyGenda.App\Assets\Fonts\Manrope-SemiBold.ttf"))
+$fonts.AddFontFile((Join-Path $repoRoot "src\HeyGenda.App\Assets\Fonts\Manrope-Regular.ttf"))
+$semibold = $fonts.Families | Where-Object { $_.Name -eq "Manrope SemiBold" } | Select-Object -First 1
+$regular = $fonts.Families | Where-Object { $_.Name -eq "Manrope" } | Select-Object -First 1
+if (-not $semibold -or -not $regular) { throw "Manrope not loaded: $($fonts.Families | ForEach-Object { $_.Name })" }
 $docsImages = Join-Path $repoRoot "docs\images"
-[HeyGendaBranding]::Banner($bird, (Join-Path $docsImages "heygenda-banner.png"))
+[HeyGendaBranding]::Banner($leaves, $semibold, $regular, (Join-Path $docsImages "heygenda-banner.png"))
 $scales = 100, 125, 150, 175, 200, 225, 250
 foreach ($p in $scales) {
     $w = [int][math]::Round(164 * $p / 100); $h = [int][math]::Round(314 * $p / 100); $sm = [int][math]::Round(55 * $p / 100)
-    [HeyGendaBranding]::Wizard($bird, (Join-Path $here "wizard-$w.bmp"), $w, $h)
-    [HeyGendaBranding]::Small($bird, (Join-Path $here "small-$sm.bmp"), $sm)
+    [HeyGendaBranding]::Wizard($leaves, $semibold, (Join-Path $here "wizard-$w.bmp"), $w, $h)
+    [HeyGendaBranding]::Small($leaves, (Join-Path $here "small-$sm.bmp"), $sm)
 }
 Get-ChildItem $here -Filter *.bmp | ForEach-Object { $_.Name }

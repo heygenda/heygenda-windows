@@ -37,9 +37,10 @@ public static class ThemeService
         foreach (var (key, value) in colors ?? [])
             if (palette[key] is SolidColorBrush && IsHexColor(value))
                 palette[key] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(value));
-        // Over a background picture, main panels are 88% opaque: the picture shows in the gaps and faintly behind the
+        // Over a background picture, main panels are 89% opaque: the picture shows in the gaps and faintly behind the
         // panels, while text (including muted dates and metadata) keeps at least 4.5:1 contrast over any picture, even a
-        // pure white or black area (checked by tests). The header gets a light scrim of the base color behind its labels.
+        // pure white or black area (checked by tests). The header gets a 70 % scrim of the base color behind its labels,
+        // so the wordmark accent keeps 4.5:1 over the curated pictures (D-046; 45 % before the blue identity, as on the Web).
         // Popups, menus, and inputs keep the opaque SurfaceBrush.
         var active = Shell.BackgroundService.IsActive(appearance.Background);
         if (palette["SurfaceBrush"] is SolidColorBrush surface)
@@ -53,7 +54,7 @@ public static class ThemeService
         if (palette["ChromeBrush"] is SolidColorBrush chrome)
         {
             var scrim = chrome.Color;
-            scrim.A = active ? (byte)0x73 : (byte)0x00;
+            scrim.A = active ? (byte)0xB3 : (byte)0x00;
             palette["HeaderScrimBrush"] = new SolidColorBrush(scrim);
         }
 
@@ -89,8 +90,8 @@ public static class ThemeService
         }
     }
 
-    /// <summary>Panel opacity over a background picture (0xE0 = 88 %).</summary>
-    public const byte PanelAlphaOverPicture = 0xE0;
+    /// <summary>Panel opacity over a background picture (0xE4 = 89 %: the D-046 muted text keeps 4.5:1 over black).</summary>
+    public const byte PanelAlphaOverPicture = 0xE4;
 
     public static bool IsDark => Application.Current.Resources.MergedDictionaries[0]["ChromeBrush"] is SolidColorBrush { Color: var c } && c.R + c.G + c.B < 200;
 

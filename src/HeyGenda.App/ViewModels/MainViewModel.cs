@@ -707,7 +707,7 @@ public sealed partial class MainViewModel : ObservableObject
     private IRelayCommand? _trustSender;
 
     /// <summary>Theme colors for plain-text documents; set by the window from the current theme.</summary>
-    public HeyGenda.Core.Html.MailHtml.PlainColors PlainColors { get; set; } = new("transparent", "#2A2940", "#55569E");
+    public HeyGenda.Core.Html.MailHtml.PlainColors PlainColors { get; set; } = new("transparent", "#23374B", "#2468B5");
 
     /// <summary>Switches between HTML and plain text for this message only; no re-fetch.</summary>
     public void ChooseFormat(bool html)

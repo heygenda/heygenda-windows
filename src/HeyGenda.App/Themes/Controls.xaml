@@ -11,6 +11,9 @@
   <CornerRadius x:Key="RadiusXl">16</CornerRadius>       <!-- main panels -->
   <CornerRadius x:Key="RadiusSearch">14</CornerRadius>   <!-- header search -->
 
+  <!-- Manrope (D-046), bundled in Assets/Fonts (static 400/500/600/700 from heygenda-strategy 04-design/brand/fonts,
+       SIL OFL 1.1); Segoe UI covers any missing glyph. -->
+  <FontFamily x:Key="AppFont">pack://application:,,,/HeyGenda;component/Assets/Fonts/#Manrope, Segoe UI</FontFamily>
   <sys:Double x:Key="HeaderHeight">56</sys:Double>       <!-- application header row -->
   <sys:Double x:Key="ToolbarHeight">48</sys:Double>      <!-- module toolbar row -->
   <sys:Double x:Key="ControlSm">30</sys:Double>          <!-- compact buttons and chips -->
@@ -115,7 +118,7 @@
     <Setter Property="Padding" Value="10,0"/>
     <Setter Property="MinHeight" Value="32"/>
     <Setter Property="Cursor" Value="Hand"/>
-    <Setter Property="FontFamily" Value="Segoe UI"/>
+    <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
     <Setter Property="FontSize" Value="{StaticResource FontControl}"/>
     <Setter Property="VerticalAlignment" Value="Center"/>
     <Setter Property="HorizontalContentAlignment" Value="Center"/>
@@ -313,7 +316,7 @@
 
   <!-- ===== Inputs: 36 px, 14 px text, 10 px radius ===== -->
   <Style x:Key="Field" TargetType="Control">
-    <Setter Property="FontFamily" Value="Segoe UI"/>
+    <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
     <Setter Property="FontSize" Value="{StaticResource FontBody}"/>
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
@@ -669,7 +672,7 @@
     <Setter Property="SnapsToDevicePixels" Value="True"/>
     <Setter Property="HasDropShadow" Value="False"/>
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-    <Setter Property="FontFamily" Value="Segoe UI"/>
+    <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
     <Setter Property="FontSize" Value="13"/>
     <Setter Property="Template">
       <Setter.Value>
@@ -747,7 +750,7 @@
     <Setter Property="OverridesDefaultStyle" Value="True"/>
     <Setter Property="HasDropShadow" Value="False"/>
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-    <Setter Property="FontFamily" Value="Segoe UI"/>
+    <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
     <Setter Property="FontSize" Value="12"/>
     <Setter Property="Template">
       <Setter.Value>

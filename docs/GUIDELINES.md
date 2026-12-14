@@ -16,8 +16,8 @@ These are the rules for changing Todelora. They protect the users' data and priv
 ## Naming and branding
 
 - The product name is **Todelora** (one word, capital T) in text and UI (D-039, AL1-SPEC-0028). Code and identifiers keep the earlier names: `HeyGenda` in code, `heygenda` in file names, folders, and identifiers (`%LOCALAPPDATA%\heygenda`, `alondra1-todo`, `@heygenda.local`); namespaces and projects are `HeyGenda.*` (strategy `11-planning/rebranding/TODELORA_NAMING_MAP.md`).
-- Use the logo files in `docs/images` and `src/HeyGenda.App/Assets`. Do not redraw, recolor, or stretch the bird.
-- Brand colors come from the logo: lavender `#6C6DB0` for actions, wing lavender for accents, peach `#F1C2AA` for warm details. Use them through theme tokens, never as literal colors (see below).
+- Use the logo files in `docs/images` and `src/HeyGenda.App/Assets`. Do not redraw, recolor, or stretch the leaves (D-046).
+- Brand colors are the Todelora blue (D-046, design system 2.0.0): `#2468B5` for actions and the wordmark accent, cool neutral surfaces, peach `#F1C2AA` for warm details. Use them through theme tokens, never as literal colors (see below).
 
 ## Code style
 
