@@ -1,4 +1,4 @@
-"""Recaptures the docs screenshots that show Mail and Notes (docs/screenshots and docs/screenshots/mail-ui).
+"""Recaptures the docs screenshots (docs/screenshots and docs/screenshots/mail-ui).
 
 Uses the app's own snapshot mode with sample data (--demo, a throwaway data folder; 01 uses an empty throwaway --home)
 at 1440x860 and 200 % with a fixed clock, so every run draws the same pictures. The WebView2 parts (message body, Notes
@@ -22,12 +22,19 @@ CLOCK = "2026-11-15T11:00:00+01:00"
 BASE = ["--width=1440", "--height=860", "--scale=2", f"--clock={CLOCK}"]
 DEMO = ["--demo", "--features=todo,mail,notes"]
 MAIL = [*DEMO, "--open=Mail"]
+# The README and feature-overview pictures: sample data shows every module in the header.
+ALL = ["--demo"]
 
 # name -> arguments (relative to the output folder)
 SHOTS: dict[str, list[str]] = {
-    "mail-light.png": [*MAIL, "--theme=light"],
-    "mail-dark.png": [*MAIL, "--theme=dark"],
-    "notes.png": [*DEMO, "--open=Notes", "--theme=light"],
+    "todo-light.png": [*ALL, "--open=To-do", "--theme=light"],
+    "todo-dark.png": [*ALL, "--open=To-do", "--theme=dark"],
+    "mail-light.png": [*ALL, "--open=Mail", "--theme=light"],
+    "mail-dark.png": [*ALL, "--open=Mail", "--theme=dark"],
+    "calendar.png": [*ALL, "--open=Calendar", "--theme=light"],
+    "notes.png": [*ALL, "--open=Notes", "--theme=light"],
+    "contacts.png": [*ALL, "--open=Contacts", "--theme=light"],
+    "narrow.png": [*ALL, "--open=Mail", "--theme=light", "--width=560"],
     "mail-ui/01-no-account.png": ["--features=mail", "--open=Mail", "--theme=light"],  # empty --home added below
     "mail-ui/02-two-accounts-unified-dark.png": [*MAIL, "--theme=dark"],
     "mail-ui/03-two-accounts-unified-light.png": [*MAIL, "--theme=light"],
