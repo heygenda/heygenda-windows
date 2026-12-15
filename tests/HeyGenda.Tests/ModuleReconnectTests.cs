@@ -315,9 +315,11 @@ public sealed class ModuleReconnectTests
     {
         var mail = new Module("Mail");
         var signals = new FakeSignals();
-        using var reconnect = new ModuleReconnect(signals, [mail.Target], TimeSpan.FromMilliseconds(150));
+        using var reconnect = new ModuleReconnect(signals, [mail.Target], TimeSpan.FromMilliseconds(1000));
 
         signals.Send(SystemSignal.Suspending, SystemSignal.Resumed, SystemSignal.Resumed, SystemSignal.NetworkAvailable);
+        // The second signal must land inside the settle window even on a slow, busy runner: a 150 ms window lost to a
+        // delayed Task.Delay(50) once in CI and settled twice. 1 s keeps the burst together without slowing the test much.
         await Task.Delay(50);
         signals.Send(SystemSignal.NetworkAvailable);
         var until = DateTime.UtcNow.AddSeconds(10);
