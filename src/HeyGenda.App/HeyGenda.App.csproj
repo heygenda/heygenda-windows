@@ -48,6 +48,9 @@
     <Version>1.3.0</Version>
     <Company>Todelora</Company>
     <Description>Todelora</Description>
+    <!-- The exe's FileDescription comes from AssemblyTitle (default: AssemblyName). Windows shows it in Task Manager,
+         notification settings and as the sender of reminder notifications, so it carries the product name. -->
+    <AssemblyTitle>$(Product)</AssemblyTitle>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- Exe, taskbar, Start menu, and window icon: the D-046 leaves (heygenda-strategy generated/windows/todelora.ico, 16–256 px, transparent). -->
     <ApplicationIcon>Assets\heygenda.ico</ApplicationIcon>

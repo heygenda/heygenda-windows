@@ -209,6 +209,19 @@ public class UiDesignTests
     }
 
     [Fact]
+    public void Exe_metadata_names_Todelora_so_Windows_shows_it_in_Task_Manager_and_notifications()
+    {
+        // FileDescription (from AssemblyTitle) names the app in Task Manager, notification settings and reminder
+        // notifications; the exe file name stays HeyGenda.exe for existing installs and shortcuts.
+        var assembly = typeof(HeyGenda.App.Controls.Wordmark).Assembly;
+        var title = System.Reflection.CustomAttributeExtensions.GetCustomAttribute<System.Reflection.AssemblyTitleAttribute>(assembly)?.Title;
+        var product = System.Reflection.CustomAttributeExtensions.GetCustomAttribute<System.Reflection.AssemblyProductAttribute>(assembly)?.Product;
+        Assert.Matches("^Todelora( Dev)?$", title);
+        Assert.Equal(product, title);
+        Assert.Equal("Todelora", System.Reflection.CustomAttributeExtensions.GetCustomAttribute<System.Reflection.AssemblyCompanyAttribute>(assembly)?.Company);
+    }
+
+    [Fact]
     public void Wordmark_is_lowercase_two_tone_live_text_with_one_accessible_name()
     {
         string? text = null, name = null, weight = null, peerName = null;
