@@ -644,6 +644,8 @@
                   </ListBox.GroupStyle>
                   <ListBox.ItemContainerStyle>
                     <Style TargetType="ListBoxItem">
+                      <!-- Screen readers announce the item, not the row grid: without this they read the type name. -->
+                      <Setter Property="AutomationProperties.Name" Value="{Binding AccessibilityName}"/>
                       <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
                       <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                       <Setter Property="Padding" Value="0"/>
