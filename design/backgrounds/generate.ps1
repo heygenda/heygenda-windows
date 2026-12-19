@@ -1,4 +1,4 @@
-# Rebuilds Hey Genda's built-in backgrounds (original, procedurally drawn artwork) into the app's Assets folder.
+# Rebuilds Todelora's built-in backgrounds (original, procedurally drawn artwork) into the app's Assets folder.
 # Windows PowerShell 5.1:  powershell -File design/backgrounds/generate.ps1
 $ErrorActionPreference = "Stop"
 Add-Type -Path (Join-Path $PSScriptRoot "Backgrounds.cs") -ReferencedAssemblies System.Drawing

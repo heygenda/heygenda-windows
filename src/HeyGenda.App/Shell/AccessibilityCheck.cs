@@ -59,7 +59,7 @@ public static class AccessibilityCheck
     }
 
     private static bool LooksLikeTypeName(string name) =>
-        !name.Contains(' ') && name.Contains('.') && (name.StartsWith("Hey Genda.", StringComparison.Ordinal) || name.StartsWith("System.", StringComparison.Ordinal));
+        !name.Contains(' ') && name.Contains('.') && (name.StartsWith("HeyGenda.", StringComparison.Ordinal) || name.StartsWith("System.", StringComparison.Ordinal));
 
     private static bool Contains(Rect outer, Rect inner) =>
         inner.Left >= outer.Left - 0.5 && inner.Top >= outer.Top - 0.5 && inner.Right <= outer.Right + 0.5 && inner.Bottom <= outer.Bottom + 0.5;

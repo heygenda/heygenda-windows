@@ -84,7 +84,7 @@ SCREENS = {
 
 
 def todo_document() -> dict:
-    """The dataset as an Hey Genda to-do export (the format Tasks → Import reads), with fixed ids and times."""
+    """The dataset as a Todelora to-do export (the format Tasks → Import reads), with fixed ids and times."""
     data = json.loads(DATASET.read_text(encoding="utf-8"))
     counter = iter(range(1, 10_000))
     start = dt.datetime(2026, 11, 30, 8, 0, tzinfo=dt.timezone.utc)
