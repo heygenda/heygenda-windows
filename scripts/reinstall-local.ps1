@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Milestone completion check: uninstall Hey Genda, install a fresh build, import the test setup, and check it.
+  Milestone completion check: uninstall Todelora, install a fresh build, import the test setup, and check it.
 
 .DESCRIPTION
   Runs the steps in the client spec (section 8.2) and stops at the first failure:
@@ -29,8 +29,8 @@ if (-not $TestConfig) { $TestConfig = Join-Path $repo ".import\heygenda-test-con
 if (-not $PasswordFile) { $PasswordFile = Join-Path $repo ".test" }
 
 $data = Join-Path $env:LOCALAPPDATA "heygenda"
-$defaultProgramDir = Join-Path $env:LOCALAPPDATA "Programs\Hey Genda"
-$shortcut = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\HeyGenda.lnk"
+$defaultProgramDir = Join-Path $env:LOCALAPPDATA "Programs\Todelora"
+$shortcut = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Todelora.lnk"
 $uninstallKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{8F4C2A91-6B1E-4D77-9C3A-1E5B7A0D4F22}_is1"
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 $out = Join-Path $windows "artifacts\reinstall\$stamp"
@@ -60,7 +60,7 @@ function Invoke-App([string[]]$arguments, [int]$timeoutSeconds = 300) {
     $process = Start-Process -FilePath $exe -ArgumentList $arguments -PassThru
     if (-not $process.WaitForExit($timeoutSeconds * 1000)) {
         $process.Kill()
-        Fail "Hey Genda $($arguments -join ' ') did not finish in $timeoutSeconds s"
+        Fail "Todelora $($arguments -join ' ') did not finish in $timeoutSeconds s"
     }
     return $process.ExitCode
 }
@@ -99,7 +99,7 @@ function New-TestConfig([string]$source, [string]$target) {
     return $accounts.Count
 }
 
-Note "Hey Genda reinstall check ($(if ($KeepData) { 'upgrade, data kept' } else { 'clean install' }))"
+Note "Todelora reinstall check ($(if ($KeepData) { 'upgrade, data kept' } else { 'clean install' }))"
 
 # 1. Close the app.
 Get-Process HeyGenda -ErrorAction SilentlyContinue | Stop-Process -Force

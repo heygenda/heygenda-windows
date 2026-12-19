@@ -6,7 +6,7 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 
-// Generates Hey Genda's built-in backgrounds. All images are original, procedurally drawn artwork made for Hey Genda;
+// Generates Todelora's built-in backgrounds. All images are original, procedurally drawn artwork made for Todelora;
 // they contain no third-party content. Run design/backgrounds/generate.ps1 to rebuild them.
 public static class HeyGendaBackgrounds
 {

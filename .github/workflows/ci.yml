@@ -165,7 +165,7 @@ jobs:
   installer:
     # Package test of the dev setup (Todo-first desktop spec §11, §12): builds the real setup and installs, updates and
     # reinstalls it silently with each module choice, asking the installed app what it uses. GitHub-hosted only: it
-    # installs for the runner's user and deletes that user's Hey Genda Dev data folder.
+    # installs for the runner's user and deletes that user's Todelora Dev data folder.
     runs-on: windows-latest
     timeout-minutes: 30
     env:

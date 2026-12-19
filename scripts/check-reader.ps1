@@ -3,7 +3,7 @@
   Reader check in the real WebView2: renders the mail fixtures M01-M12 and checks what each page did.
 
 .DESCRIPTION
-  For every fixture, Hey Genda runs in demo mode with --open-eml, which shows the message through the normal reader
+  For every fixture, Todelora runs in demo mode with --open-eml, which shows the message through the normal reader
   pipeline and logs: whether HTML was used, blocked remote images, remote requests made, requests and navigations
   blocked, attachments listed, and whether any script changed the page title. Snapshots go to
   artifacts\reader-check\<time>\. The check fails when a script ran, when a remote request was made while images
